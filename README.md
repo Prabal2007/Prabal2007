@@ -1,84 +1,21 @@
-# 👋 Hey, I'm Prabal!
+# Prabal Verma
 
-<div align="center">
-  
-![Profile Views](https://komarev.com/ghpvc/?username=Prabal2007&color=blueviolet)
-[![GitHub followers](https://img.shields.io/github/followers/Prabal2007?style=social)](https://github.com/Prabal2007?tab=followers)
+I build Android apps in Kotlin, practice on Codeforces, and make web tools with React and Python.
 
-</div>
+[![CF Rivals example. You solved A, B and C. Your rival solved B, C, D and E. The app suggests D and E.](https://raw.githubusercontent.com/Prabal2007/Prabal2007/main/assets/cf-rivals.png)](https://github.com/Prabal2007/CF-RIVALS)
 
----
+CF Rivals takes two handles, reads their submission histories through Retrofit, and lists the problems only the rival has solved. A second accepted submission for the same problem still counts once. [Explore the Android app](https://github.com/Prabal2007/CF-RIVALS) · [Read the test behind the graphic](https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/test/java/com/example/cfrivals/BattleLogCalculatorTest.kt) · [See the latest build](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml)
 
-## 🚀 About Me
+## Contributions
 
-I'm a passionate developer exploring **Kotlin**, **Android Development**, **Web Development**, and **Competitive Programming**. I love building cool apps, beautiful websites, and solving challenging problems!
+| Project | What I contributed |
+| --- | --- |
+| **StocksApp** | Connected a ticker search field to the stock API through the Android ViewModel so users can look up a symbol from the home screen. [Merged PR](https://github.com/iiitl/StocksApp/pull/22) |
+| **Hack2Skill** | Added vehicle counts to the results shown after analyzing a traffic image. [Merged PR](https://github.com/rkbinoymondal/Hack2Skill/pull/1) |
+| **Jaipur City Tourism** | Added live weather to the home page and split page styles into separate CSS files. [Merged PR](https://github.com/aeev07/Jaipur-Tourism-Site/pull/3) |
+| **SmartPantry Chef** | Wrote the requirements specification and put together a presentation for our meal-planning project. [Merged PR](https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1) |
 
-### 💻 Tech Stack
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Java](https://img.shields.io/badge/Java-ED8936?style=for-the-badge&logo=java&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+## More of my work
 
----
-
-## 🎯 Featured Projects
-
-### 🏆 [CF-RIVALS](https://github.com/Prabal2007/CF-RIVALS)
-Competitive programming platform built with Kotlin. A dynamic app for CodeForces enthusiasts!
-
-### ⏱️ [FocusSpace_App](https://github.com/Prabal2007/FocusSpace_App)
-A productivity timer app built for the Karamat challenge using Kotlin and Material Design. Stay focused, stay productive!
-
-### 🌍 [Jaipur-Tourism-Site](https://github.com/Prabal2007/Jaipur-Tourism-Site)
-A beautiful website helping tourists find places ranging from religious attractions to peak touristy spots, restaurants, cafes, and shopping sites with tourism day packages - everything you need to travel in Jaipur!
-
-### 📈 [StocksApp](https://github.com/Prabal2007/StocksApp)
-A sleek stocks tracking application built with Kotlin for real-time market insights. Perfect for investors and traders!
-
-### 🚗 [Traffic-Analysist](https://github.com/Prabal2007/Traffic-Analysist)
-An intelligent traffic analysis app built with Kotlin to monitor and analyze traffic patterns in real-time.
-
-### 🎓 [Hack2Skill](https://github.com/Prabal2007/Hack2Skill)
-A competitive programming and skill-building platform built with Kotlin - hack your way to success!
-
----
-
-## 📊 GitHub Stats
-
-<div align="center">
-  
-![Prabal's GitHub stats](https://github-readme-stats.vercel.app/api?username=Prabal2007&theme=tokyonight&show_icons=true)
-
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Prabal2007&theme=tokyonight&layout=compact)
-
-</div>
-
----
-
-## 🌟 What I'm Working On
-
-- 🎮 Building more Android applications
-- 📚 Improving competitive programming skills
-- 🌐 Creating full-stack web applications
-- 🔧 Contributing to open-source projects
-- 💡 Learning new technologies and frameworks
-
----
-
-## 📫 Let's Connect!
-
-<div align="center">
-
-[GitHub](https://github.com/Prabal2007) • [LinkedIn](#) • [Twitter](#) • [Email](#)
-
-</div>
-
----
-
-<div align="center">
-  
-⭐ If you find my projects helpful, consider giving them a star!
-
-</div>
+- **FocusSpace** is a one-minute focus timer. The countdown pulses each second and opens a completion screen when time is up. [Android source](https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt)
+- **Product catalog** pairs a React storefront with a Flask API. The API serves products a page at a time and returns the total count alongside each page. [API implementation](https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py)
