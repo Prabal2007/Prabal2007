@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="124" height="72" viewBox="0 0 124 72" role="img" aria-label="Kotlin">
 <title>Kotlin</title><desc>Icon from Simple Icons.</desc>
-<rect x=".6" y=".6" width="122.8" height="70.8" rx="12" fill="#0c1610" stroke="#163725"/>
-<g fill="#6aca8f" transform="translate(50 10)"><path d="M24 24H0V0h24L12 12Z"/></g>
-<text x="62" y="55" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#e7fdeb" text-anchor="middle">Kotlin</text>
+<rect x=".6" y=".6" width="122.8" height="70.8" rx="12" fill="#1b1e2d" stroke="#42445d"/>
+<g fill="#c4a9f4" transform="translate(50 10)"><path d="M24 24H0V0h24L12 12Z"/></g>
+<text x="62" y="55" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#f4f1f3" text-anchor="middle">Kotlin</text>
 </svg>
