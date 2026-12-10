@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f3ec">
+  <meta name="theme-color" content="#070b08">
   <meta name="description" content="Prabal Verma builds Android apps and contributes to multilingual web tools. Explore working examples, implementation decisions and public contributions.">
   <title>Prabal Verma — Software development</title>
   <link rel="icon" type="image/svg+xml" href="pv.svg">
@@ -14,18 +14,18 @@
 <a class="skip" href="#about">Skip to content</a>
 <header class="topbar">
   <a class="signature" href="#about"><img src="pv.svg" alt="" width="34" height="34">Prabal Verma</a>
-  <nav aria-label="Portfolio"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#practice">Practice</a><a href="https://github.com/Prabal2007">GitHub ↗</a></nav>
+  <nav aria-label="Portfolio"><a href="#work">Built by me</a><a href="#open-source">Contributed by me</a><a href="#skills">Skills</a><a href="#practice">Practice</a><a href="https://github.com/Prabal2007">GitHub ↗</a></nav>
 </header>
 <main>
   <section class="intro" id="about" aria-labelledby="intro-title">
-    <div class="intro-copy"><p class="role">Android developer</p>
-      <h1 id="intro-title">Prabal Verma</h1>
+    <div class="intro-copy"><p class="role">Kotlin / Android</p>
+      <h1 id="intro-title">Prabal <span>Verma</span></h1>
       <p class="lede">I build Android apps in Kotlin and contribute to multilingual web tools.</p>
-      <p>I enjoy turning a question from everyday use into something I can test. Which problem should I try after a contest? What happens to a conversation when the audio stops?</p>
-      <div class="actions"><a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="under" href="https://www.linkedin.com/in/prabal-verma-b28a4a283/">LinkedIn ↗</a></div>
+      <p>I enjoy turning a question from everyday use into something I can test. In CF Rivals, that means finding a good practice problem after a contest. In e-Sathi UP, it means keeping the reply readable when the audio stops.</p>
+      <div class="actions"><a class="button" href="#work">Built by me <span aria-hidden="true">↓</span></a><a class="under" href="https://www.linkedin.com/in/prabal-verma-b28a4a283/">LinkedIn ↗</a></div>
     </div>
     <section class="lab" id="cf-rivals" aria-labelledby="lab-title">
-      <div class="lab-bar"><span>CF Rivals</span><span>Kotlin / Android</span></div>
+      <div class="lab-bar"><span>CF Rivals</span><span>Interactive demo</span></div>
       <h2 id="lab-title">What should I try next?</h2>
       <p>Change either player’s solved problems to see the practice list update.</p>
       <div id="comparison">
@@ -38,27 +38,39 @@
     </section>
   </section>
 
-  <section id="work" class="section"><div class="section-heading"><h2>Selected work</h2>
+  <section id="work" class="section"><div class="section-heading"><h2>Built by me</h2>
     <div class="filters" role="group" aria-label="Filter projects" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="android" aria-pressed="false">Android</button><button type="button" data-filter="web" aria-pressed="false">Web</button>
     </div></div><p class="sr-only" aria-live="polite" id="filter-status"></p>
     <div class="project-grid">
-      <article class="project" data-platform="android" id="rivals-project"><p class="role">Kotlin · Retrofit · JUnit</p><h3>CF Rivals</h3><p>A Codeforces rivalry dashboard that turns two submission histories into a practice list.</p>
+      <article class="project feature" data-platform="android" id="rivals-project"><a class="poster" href="#cf-rivals"><picture><source media="(max-width: 640px)" srcset="showcase/cf-rivals.svg"><img src="showcase/cf-rivals-wide.svg" alt="CF Rivals. Try the interactive battle log."></picture></a><h3 class="sr-only">CF Rivals</h3><p>A Codeforces rivalry dashboard that turns two submission histories into a practice list.</p>
         <details><summary>How the battle log works</summary><p>The app filters for accepted submissions, identifies each problem by its contest and index, and excludes anything the current player has solved. Repeated submissions produce a single suggestion.</p></details>
         <div class="project-links"><a href="#cf-rivals">Try the comparison</a><a href="https://github.com/Prabal2007/CF-RIVALS">Source ↗</a><a href="https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml">Build ↗</a></div>
       </article>
-      <article class="project" data-platform="web" id="e-sathi"><p class="role">JavaScript · Python · Voice</p><h3>e-Sathi UP</h3><p>Our team built a prototype that helps people prepare documents for Uttar Pradesh welfare schemes. I worked on multilingual chat and voice recovery.</p>
+      <article class="project small" data-platform="android"><a class="poster" href="https://github.com/Prabal2007/FocusSpace_App"><img src="showcase/focusspace.svg" alt="FocusSpace. Explore the repository."></a><h3 class="sr-only">FocusSpace</h3><p>A one-minute focus timer with a pulsing countdown and a dedicated completion screen.</p><div class="project-links"><a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt">Timer implementation ↗</a></div></article>
+      <article class="project small" data-platform="web"><a class="poster" href="https://github.com/Prabal2007/Solution-Tech-Project"><img src="showcase/catalog.svg" alt="Product catalog. Explore the repository."></a><h3 class="sr-only">Product catalog</h3><p>A React storefront backed by a paginated Flask API. Each response includes the product page and the total count.</p><div class="project-links"><a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx">Storefront ↗</a><a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py">API ↗</a></div></article>
+    </div>
+  </section>
+  <section id="open-source" class="section"><div class="section-heading"><h2>Contributed by me</h2></div>
+      <article class="project feature" id="e-sathi"><a class="poster" href="#walkthrough"><picture><source media="(max-width: 640px)" srcset="showcase/e-sathi.svg"><img src="showcase/e-sathi-wide.svg" alt="e-Sathi UP. Watch the team prototype."></picture></a><h3 class="sr-only">e-Sathi UP</h3><p>Our team built a prototype that helps people prepare documents for Uttar Pradesh welfare schemes. I worked on multilingual chat and voice recovery.</p>
         <details id="walkthrough"><summary>Watch the prototype walkthrough</summary>
           <video controls playsinline preload="none" aria-label="Recorded e-Sathi UP prototype walkthrough"><source src="https://raw.githubusercontent.com/SMH-2518/esathi-up-copilot/main/recordings/demo.mp4" type="video/mp4"></video>
           <p>If the first speech engine fails, the app tries another. The written reply stays available when both fail. The tests also cover cancellation and a delayed callback from an earlier playback request.</p>
         </details>
         <div class="project-links"><a href="https://github.com/SMH-2518/esathi-up-copilot/blob/main/recordings/demo.mp4">Open recording ↗</a><a href="https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12">My implementation ↗</a></div>
       </article>
-      <article class="project small" data-platform="android"><p class="role">Kotlin · Android SDK</p><h3>FocusSpace</h3><p>A one-minute focus timer with a pulsing countdown and a dedicated completion screen.</p><div class="project-links"><a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt">Timer implementation ↗</a></div></article>
-      <article class="project small" data-platform="web"><p class="role">React · Flask</p><h3>Product catalog</h3><p>A React storefront backed by a paginated Flask API. Each response includes the product page and the total count.</p><div class="project-links"><a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx">Storefront ↗</a><a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py">API ↗</a></div></article>
-    </div>
+    <div class="contributions"><a href="https://github.com/iiitl/StocksApp/pull/22"><img loading="lazy" src="showcase/stocks.svg" alt="StocksApp ticker search. Open my merged pull request 22."></a>
+<a href="https://github.com/rkbinoymondal/Hack2Skill/pull/1"><img loading="lazy" src="showcase/traffic.svg" alt="Hack2Skill vehicle counting. Open my merged pull request 1."></a>
+<a href="https://github.com/aeev07/Jaipur-Tourism-Site/pull/3"><img loading="lazy" src="showcase/jaipur.svg" alt="Jaipur City Tourism live weather. Open my merged pull request 3."></a>
+<a href="https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1"><img loading="lazy" src="showcase/pantry.svg" alt="SmartPantry Chef specification and presentation. Open my merged pull request 1."></a></div>
+    <div class="split"><h3>Recent merges</h3><div>{{MERGES}}</div></div>
   </section>
-  <section id="open-source" class="section split"><div><p class="role">Public contributions</p><h2>Open source</h2><p>Recent pull requests I opened in other people’s repositories, with the review and merge history behind each change.</p></div><div>{{MERGES}}</div></section>
+  <section id="skills" class="section"><div class="section-heading"><h2>Skills in practice</h2></div><div class="skills"><a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/main/java/com/example/cfrivals/Models/BattleLogCalculator.kt"><img loading="lazy" src="skills/kotlin.svg" alt="Kotlin · battle log logic" title="Kotlin · battle log logic"></a>
+<a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt"><img loading="lazy" src="skills/android.svg" alt="Android · focus timer" title="Android · focus timer"></a>
+<a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx"><img loading="lazy" src="skills/react.svg" alt="React · product catalog" title="React · product catalog"></a>
+<a href="https://github.com/SMH-2518/esathi-up-copilot/blob/db7b8d21a541f8105709fd34896276d95a3a7f12/tests/test_copilot_guided_flow.py"><img loading="lazy" src="skills/python.svg" alt="Python · multilingual voice and chat tests" title="Python · multilingual voice and chat tests"></a>
+<a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py"><img loading="lazy" src="skills/flask.svg" alt="Flask · paginated products API" title="Flask · paginated products API"></a>
+<a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/.github/workflows/android-ci.yml"><img loading="lazy" src="skills/githubactions.svg" alt="GitHub Actions · Android build workflow" title="GitHub Actions · Android build workflow"></a></div></section>
   <section id="practice" class="section"><div class="section-heading"><h2>Competitive programming</h2><p class="updated">Updated {{DATE}} UTC</p></div>
     <div class="stat-grid"><a href="https://leetcode.com/u/TLNfLt19Nh/"><img src="leetcode.svg" alt="LeetCode problem counts by difficulty for TLNfLt19Nh"></a><a href="https://codeforces.com/profile/PRABAL4117"><img src="codeforces.svg" alt="Codeforces rating and recent contest history for PRABAL4117"></a></div>
     <div class="practice-links">{{PRACTICE}}</div>
