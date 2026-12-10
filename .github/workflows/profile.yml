@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/update_profile.py'
+      - 'portfolio/**'
       - '.github/workflows/profile.yml'
 
 permissions: {}

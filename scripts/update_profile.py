@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import shutil
 import sys
 import textwrap
 import time
@@ -20,11 +21,11 @@ LEETCODE = "TLNfLt19Nh"
 TODAY = datetime.now(UTC).date()
 BASE_FONT = "Segoe UI,Arial,sans-serif"
 MONO = "Consolas,DejaVu Sans Mono,monospace"
-WHITE = "#fcf7f1"
-MUTED = "#c5c5d9"
-MINT = "#8df4cf"
-GOLD = "#ffd18a"
-VIOLET = "#b7a2ff"
+WHITE = "#f6f6ed"
+MUTED = "#c0c9c2"
+MINT = "#bcd9bf"
+GOLD = "#e1c69b"
+SAGE = "#b3cbbc"
 
 
 def fetch(url, payload=None, *, accept="application/json"):
@@ -64,9 +65,9 @@ def svg(width, height, title, description, body):
 
 def card_base(accent, shade):
     return f'''<defs><linearGradient id="bg" x2=".96" y2="1" gradientUnits="objectBoundingBox">
-        <stop stop-color="{shade}"/><stop offset="1" stop-color="#121627"/></linearGradient></defs>
-        <rect width="400" height="252" rx="18" fill="url(#bg)"/>
-        <rect x=".7" y=".7" width="398.6" height="250.6" rx="17.5" fill="none" stroke="{accent}" stroke-opacity=".52"/>
+        <stop stop-color="{shade}"/><stop offset="1" stop-color="#1c2523"/></linearGradient></defs>
+        <rect width="400" height="252" rx="7" fill="url(#bg)"/>
+        <rect x=".7" y=".7" width="398.6" height="250.6" rx="6.5" fill="none" stroke="{accent}" stroke-opacity=".38"/>
         <path d="M25 214H375" stroke="{accent}" stroke-opacity=".24"/>'''
 
 
@@ -95,69 +96,51 @@ def github_card():
     if any(day not in calendar.days for day in history):
         raise ValueError("Incomplete public contribution calendar")
     active = sum(calendar.days[day] > 0 for day in history)
-    colors = ["#272342", "#534483", "#8869c5", "#c899ef", "#ffd2ac"]
-    mosaic = []
-    for i, day in enumerate(history):
-        mosaic.append(
-            f'<rect x="{627 + i // 7 * 18}" y="{90 + i % 7 * 15}" width="13" height="11" rx="2.5" fill="{colors[calendar.days[day]]}"/>'
+    colors = ["#34453c", "#466754", "#669173", "#92b296", "#c9ddb7"]
+
+    def calendar_image(mobile):
+        width, height = (400, 160) if mobile else (860, 128)
+        x0, y0 = (18, 59) if mobile else (374, 16)
+        step_x, step_y = (23, 12) if mobile else (29, 14)
+        art = f'<rect width="{width}" height="{height}" rx="7" fill="#1e3028"/>'
+        art += label(
+            18 if mobile else 27,
+            28 if mobile else 46,
+            "GitHub activity",
+            19 if mobile else 28,
+            WHITE,
+            650,
         )
-    art = """<defs>
-      <linearGradient id="wash" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#101e35"/><stop offset=".53" stop-color="#2c2248"/><stop offset="1" stop-color="#593656"/></linearGradient>
-      <linearGradient id="ribbon" x2="1" y2=".15"><stop stop-color="#8499ff"/><stop offset=".55" stop-color="#bc95ff"/><stop offset="1" stop-color="#ffbd91"/></linearGradient>
-      <clipPath id="frame"><rect width="960" height="250" rx="22"/></clipPath></defs>
-      <style>@keyframes travel{to{stroke-dashoffset:-448}}.trace{animation:travel 12s linear infinite}@media(prefers-reduced-motion:reduce){.trace{animation:none}}</style>
-      <g clip-path="url(#frame)"><rect width="960" height="250" fill="url(#wash)"/>"""
-    for j in range(9):
-        path = f"M{-140 + j * 8} {282 + j * 7} C160 {120 + j * 6},372 {397 + j * 8},538 {171 + j * 5} S743 {46 + j * 6},831 {-80 + j * 6}"
-        art += f'<path d="{path}" fill="none" stroke="url(#ribbon)" stroke-opacity=".41" stroke-width="1.3"/>'
-        if j == 4:
-            art += f'<path class="trace" d="{path}" fill="none" stroke="url(#ribbon)" stroke-width="2.2" stroke-dasharray="28 420" stroke-linecap="round"/>'
-    art += '<rect x="599" y="28" width="333" height="194" rx="15" fill="#15162a" stroke="#66537a"/><rect x="41" y="45" width="28" height="3" fill="#ffc391"/>'
-    art += label(80, 51, "@PRABAL2007", 16, GOLD, 600, mono=True)
-    art += label(37, 126, "Prabal Verma", 64, WHITE, 700)
-    art += label(42, 168, "Android developer", 28, MINT, 600)
-    art += label(42, 199, "Competitive programming & open source", 21, MUTED)
-    art += label(626, 64, "GitHub activity", 22, WHITE, 650)
-    art += label(906, 63, "16 WEEKS", 12, VIOLET, 600, mono=True, anchor="end")
-    art += "".join(mosaic)
-    art += label(626, 209, f"{active} active days", 14, MUTED)
-    art += label(
-        906, 209, TODAY.strftime("%d %b %Y"), 13, MUTED, mono=True, anchor="end"
-    )
-    art += "</g>"
-    result = svg(
-        960,
-        250,
-        "Prabal Verma | Android developer",
-        f"Public GitHub contribution calendar for the last sixteen calendar weeks, including this week. {active} active days.",
-        art,
-    )
-    mobile = '<rect width="400" height="310" rx="18" fill="#211e36"/>'
-    mobile += label(24, 33, "@PRABAL2007", 14, GOLD, 650, mono=True)
-    mobile += label(22, 82, "Prabal Verma", 49, WHITE, 700)
-    mobile += label(24, 112, "Android developer", 22, MINT, 650)
-    mobile += label(24, 137, "Competitive programming & open source", 17, MUTED)
-    mobile += '<path d="M24 156H376" stroke="#5d5071"/>'
-    mobile += label(24, 184, "GitHub activity", 19, WHITE, 650)
-    mobile += label(375, 183, "16 WEEKS", 12, VIOLET, 650, mono=True, anchor="end")
-    mobile += (
-        '<g transform="translate(24 198) scale(1.22 .75) translate(-627 -90)">'
-        + "".join(mosaic)
-        + "</g>"
-    )
-    mobile += label(24, 293, f"{active} active days", 14, MUTED)
-    mobile += label(
-        375, 293, TODAY.strftime("%d %b %Y"), 13, MUTED, mono=True, anchor="end"
-    )
+        art += label(
+            18 if mobile else 27,
+            47 if mobile else 73,
+            f"{active} active days over 16 weeks",
+            13 if mobile else 17,
+            MINT,
+            550,
+        )
+        art += label(
+            width - 17 if mobile else 27,
+            28 if mobile else 103,
+            TODAY.strftime("%d %b %Y"),
+            11 if mobile else 13,
+            MUTED,
+            mono=True,
+            anchor="end" if mobile else "start",
+        )
+        for i, day in enumerate(history):
+            art += f'<rect x="{x0 + i // 7 * step_x}" y="{y0 + i % 7 * step_y}" width="{step_x - 5}" height="{step_y - 3}" rx="2" fill="{colors[calendar.days[day]]}"/>'
+        return svg(
+            width,
+            height,
+            "GitHub activity",
+            f"{active} active days in the last sixteen weeks of public activity.",
+            art,
+        )
+
     return {
-        "assets/github.svg": result,
-        "assets/github-mobile.svg": svg(
-            400,
-            310,
-            "Prabal Verma",
-            "Android development, competitive programming and sixteen weeks of public GitHub activity.",
-            mobile,
-        ),
+        "assets/github.svg": calendar_image(False),
+        "assets/github-mobile.svg": calendar_image(True),
     }, {}
 
 
@@ -183,23 +166,23 @@ def codeforces_card():
     ]
     points = " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
     x, y = coords[-1]
-    art = card_base(VIOLET, "#322746")
+    art = card_base(SAGE, "#213a31")
     art += label(24, 40, "Codeforces", 27, WHITE, 700) + label(
-        375, 39, CODEFORCES, 13, VIOLET, 650, mono=True, anchor="end"
+        375, 39, CODEFORCES, 13, SAGE, 650, mono=True, anchor="end"
     )
     art += label(24, 93, f"{ratings[-1]:,}", 42, WHITE, 700) + label(
         24, 114, "RATING", 12, MUTED, 650, mono=True
     )
-    art += label(175, 89, f"{max(ratings):,}", 25, VIOLET, 700) + label(
+    art += label(175, 89, f"{max(ratings):,}", 25, SAGE, 700) + label(
         175, 114, "PEAK", 12, MUTED, 650, mono=True
     )
-    art += label(283, 89, len(contests), 25, VIOLET, 700) + label(
+    art += label(283, 89, len(contests), 25, SAGE, 700) + label(
         283, 114, "CONTESTS", 12, MUTED, 650, mono=True
     )
-    art += '<path d="M26 150H374 M26 175H374" stroke="#524260" stroke-width="1"/>'
-    art += f'<polygon points="26,179 {points} {x:.1f},179" fill="#a586df" opacity=".14"/><polyline points="{points}" stroke="{VIOLET}" stroke-width="2.7" fill="none" stroke-linejoin="round"/><circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{GOLD}"/>'
+    art += '<path d="M26 150H374 M26 175H374" stroke="#3d5245" stroke-width="1"/>'
+    art += f'<polygon points="26,179 {points} {x:.1f},179" fill="#a6c6ae" opacity=".14"/><polyline points="{points}" stroke="{SAGE}" stroke-width="2.7" fill="none" stroke-linejoin="round"/><circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{GOLD}"/>'
     art += label(25, 199, f"Rating after the last {len(shown)} contests", 14, MUTED)
-    art += label(24, 237, "VIEW CONTEST HISTORY", 13, VIOLET, 650, mono=True) + label(
+    art += label(24, 237, "VIEW CONTEST HISTORY", 13, SAGE, 650, mono=True) + label(
         375, 237, TODAY.strftime("%d %b %Y"), 12, MUTED, mono=True, anchor="end"
     )
     return {
@@ -236,11 +219,11 @@ def leetcode_card():
         p["difficulty"]: int(p["count"])
         for p in user["submitStatsGlobal"]["acSubmissionNum"]
     }
-    groups = [("Easy", MINT), ("Medium", GOLD), ("Hard", "#ff9ca8")]
+    groups = [("Easy", MINT), ("Medium", GOLD), ("Hard", "#daa696")]
     total = counts["All"]
     if min(counts.values()) < 0 or total != sum(counts[k] for k, _ in groups):
         raise ValueError("Incomplete LeetCode difficulty counts")
-    art = card_base(GOLD, "#3a2c33")
+    art = card_base(GOLD, "#35382f")
     art += label(24, 40, "LeetCode", 27, WHITE, 700) + label(
         375, 39, LEETCODE, 13, GOLD, 650, mono=True, anchor="end"
     )
@@ -271,7 +254,7 @@ def leetcode_card():
             mono=True,
             anchor="end",
         )
-    art += '<rect x="25" y="141" width="350" height="12" rx="4" fill="#57464f"/>'
+    art += '<rect x="25" y="141" width="350" height="12" rx="4" fill="#536054"/>'
     offset = 25
     for i, (difficulty, color) in enumerate(groups):
         width = 350 * counts[difficulty] / max(total, 1)
@@ -320,7 +303,7 @@ def leetcode_card():
 
 def activity_strip(title, rows, accent):
     height = 14 + 38 * len(rows)
-    art = f'<rect x=".6" y=".6" width="758.8" height="{height - 1.2}" rx="12" fill="#211e31" stroke="#51455f"/>'
+    art = f'<rect x=".6" y=".6" width="758.8" height="{height - 1.2}" rx="12" fill="#1e2e28" stroke="#48564e"/>'
     for i, (tag, value) in enumerate(rows):
         y = 30 + i * 38
         art += label(
@@ -448,24 +431,29 @@ def main():
     output.mkdir(exist_ok=True)
     for path, content in assets.items():
         (output / Path(path).name).write_text(content, encoding="utf-8", newline="\n")
-    page = f"""<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prabal Verma · Coding activity</title>
-<style>
-:root{{color-scheme:dark}}body{{max-width:50rem;margin:auto;padding:2rem 1rem;background:#151323;color:#fcf7f1;font:1rem/1.65 system-ui,sans-serif}}
-a{{color:#bca9ff}}h2{{margin:2rem 0 .5rem;font-size:1.3rem}}li{{margin:.4rem 0}}img{{max-width:100%;height:auto}}
-.cards{{display:flex;gap:.6rem;flex-wrap:wrap}}.cards a{{flex:1 1 18rem}}.cards img{{width:100%}}
-.merges{{list-style:none;padding:0 0 0 1.25rem;margin-left:.5rem;border-left:2px solid #559688}}
-.merges li{{position:relative;margin:0 0 .65rem}}.merges li::before{{content:"";position:absolute;left:-1.58rem;top:1.65rem;width:.55rem;height:.55rem;background:#ffd499;border-radius:50%}}
-.merges a{{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem .8rem;color:#a9e8d1;text-decoration:none;border:1px solid #42605b;border-radius:.7rem;background:#1c2b32;padding:.7rem 1rem}}
-.merges a:hover,.merges a:focus-visible{{border-color:#9be4cd}}.merges strong{{color:#fcf7f1;width:100%;line-height:1.45;overflow-wrap:anywhere}}.merges time{{font-size:.8rem;color:#c6c7da}}
-</style><main><a href="https://github.com/{GITHUB}">← GitHub profile</a><h1>Prabal Verma · Coding activity</h1>
-<div class="cards"><a href="https://leetcode.com/u/{LEETCODE}/"><img src="leetcode.svg" alt="LeetCode solving activity"></a>
-<a href="https://codeforces.com/profile/{CODEFORCES}"><img src="codeforces.svg" alt="Codeforces rating history"></a></div>
-<h2 id="practice">LeetCode practice</h2><p>{sections["challenge"]}</p>
-<h2 id="open-source">Merged contributions</h2>{sections["merged"]}
-<p>Refreshed {TODAY.isoformat()} (UTC).</p></main></html>"""
+    template = ROOT / "portfolio"
+    page = (template / "index.html").read_text(encoding="utf-8")
+
+    def problem_inputs(player, selected):
+        inputs = []
+        for letter in "ABCDE":
+            checked = " checked" if letter in selected else ""
+            inputs.append(
+                f'<label><input type="checkbox" name="{player}" value="{letter}"{checked}><span>{letter}</span></label>'
+            )
+        return "".join(inputs)
+
+    values = {
+        "DATE": TODAY.isoformat(),
+        "MERGES": sections["merged"],
+        "PRACTICE": sections["challenge"],
+        "YOU": problem_inputs("you", "ABC"),
+        "RIVAL": problem_inputs("rival", "BCDE"),
+    }
+    page = re.sub(r"\{\{([A-Z]+)\}\}", lambda token: values[token.group(1)], page)
     (output / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    for name in ("portfolio.css", "portfolio.js", "pv.svg"):
+        shutil.copyfile(template / name, output / name)
     return 0
 
 
