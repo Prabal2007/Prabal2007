@@ -340,13 +340,62 @@ def activity_strip(title, rows, accent):
     )
 
 
+def merge_timeline(entries, *, mobile=False):
+    width = 400 if mobile else 760
+    row_height = 66
+    height = 67 + row_height * len(entries)
+    body = f'<rect x=".6" y=".6" width="{width - 1.2}" height="{height - 1.2}" rx="17" fill="#17252e" stroke="#48616b"/>'
+    body += label(20, 36, "Recent merges", 23, WHITE, 700)
+    body += label(
+        width - 18, 35, "GITHUB ACTIVITY", 12, MINT, 650, mono=True, anchor="end"
+    )
+    body += f'<path d="M15 51H{width - 15}" stroke="#334853"/>'
+    body += f'<path d="M27 68V{height - 27}" stroke="#619c93" stroke-width="2.2"/>'
+    for index, (project, title, merged_on) in enumerate(entries):
+        y = 80 + row_height * index
+        body += f'<path d="M27 {y + 15}q0-8 8-12l7-4" fill="none" stroke="#83c5ae" stroke-width="2.2"/>'
+        body += f'<circle cx="27" cy="{y + 15}" r="4" fill="#17252e" stroke="#8dd1b4" stroke-width="2"/>'
+        body += f'<circle cx="42" cy="{y - 1}" r="4" fill="#f8d49c"/>'
+        body += label(
+            56,
+            y,
+            textwrap.shorten(project, width=25 if mobile else 42, placeholder="…"),
+            15,
+            MINT,
+            650,
+        )
+        body += label(
+            width - 18,
+            y,
+            merged_on.strftime("%d %b %Y"),
+            12,
+            MUTED,
+            550,
+            mono=True,
+            anchor="end",
+        )
+        body += label(
+            56,
+            y + 24,
+            textwrap.shorten(title, width=34 if mobile else 73, placeholder="…"),
+            15 if mobile else 16,
+            WHITE,
+            550,
+        )
+    description = ". ".join(
+        f"{project}, {merged_on.isoformat()}: {title}"
+        for project, title, merged_on in entries
+    )
+    return svg(width, height, "Recent merged pull requests", description, body)
+
+
 def merged_work():
     params = urlencode(
         {
             "q": f"author:{GITHUB} is:pr is:merged is:public -user:{GITHUB}",
-            "sort": "created",
+            "sort": "updated",
             "order": "desc",
-            "per_page": 3,
+            "per_page": 50,
         }
     )
     data = json.loads(fetch("https://api.github.com/search/issues?" + params))
@@ -354,21 +403,25 @@ def merged_work():
         raise ValueError("Incomplete public pull request search")
     rows = []
     summaries = []
-    for item in data["items"]:
+    recent = sorted(
+        data["items"], key=lambda item: item["pull_request"]["merged_at"], reverse=True
+    )[:3]
+    for item in recent:
         url = item["html_url"]
         match = re.fullmatch(r"https://github\.com/([\w.-]+)/([\w.-]+)/pull/(\d+)", url)
         if not match:
             raise ValueError("Unexpected pull request URL")
-        summaries.append((f"{match[2]} #{match[3]}", item["title"]))
-        title = escape(textwrap.shorten(item["title"], width=94, placeholder="…"))
+        merged_on = date.fromisoformat(item["pull_request"]["merged_at"][:10])
+        project = f"{match[2]} #{match[3]}"
+        summaries.append((project, item["title"], merged_on))
+        title = escape(item["title"])
         rows.append(
-            f'<li><a href="{url}">{title}</a> · {escape(match[2])} #{match[3]}</li>'
+            f'<li><a href="{url}"><span>{escape(project)}</span><time datetime="{merged_on.isoformat()}">{merged_on.strftime("%d %b %Y")}</time><strong>{title}</strong></a></li>'
         )
     return {
-        "assets/merged.svg": activity_strip(
-            "Recent merged pull requests", summaries, MINT
-        )
-    }, {"merged": "<ul>\n" + "\n".join(rows) + "\n</ul>"}
+        "assets/merged.svg": merge_timeline(summaries),
+        "assets/merged-mobile.svg": merge_timeline(summaries, mobile=True),
+    }, {"merged": '<ol class="merges">\n' + "\n".join(rows) + "\n</ol>"}
 
 
 def main():
@@ -402,6 +455,10 @@ def main():
 :root{{color-scheme:dark}}body{{max-width:50rem;margin:auto;padding:2rem 1rem;background:#151323;color:#fcf7f1;font:1rem/1.65 system-ui,sans-serif}}
 a{{color:#bca9ff}}h2{{margin:2rem 0 .5rem;font-size:1.3rem}}li{{margin:.4rem 0}}img{{max-width:100%;height:auto}}
 .cards{{display:flex;gap:.6rem;flex-wrap:wrap}}.cards a{{flex:1 1 18rem}}.cards img{{width:100%}}
+.merges{{list-style:none;padding:0 0 0 1.25rem;margin-left:.5rem;border-left:2px solid #559688}}
+.merges li{{position:relative;margin:0 0 .65rem}}.merges li::before{{content:"";position:absolute;left:-1.58rem;top:1.65rem;width:.55rem;height:.55rem;background:#ffd499;border-radius:50%}}
+.merges a{{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem .8rem;color:#a9e8d1;text-decoration:none;border:1px solid #42605b;border-radius:.7rem;background:#1c2b32;padding:.7rem 1rem}}
+.merges a:hover,.merges a:focus-visible{{border-color:#9be4cd}}.merges strong{{color:#fcf7f1;width:100%;line-height:1.45;overflow-wrap:anywhere}}.merges time{{font-size:.8rem;color:#c6c7da}}
 </style><main><a href="https://github.com/{GITHUB}">← GitHub profile</a><h1>Prabal Verma · Coding activity</h1>
 <div class="cards"><a href="https://leetcode.com/u/{LEETCODE}/"><img src="leetcode.svg" alt="LeetCode solving activity"></a>
 <a href="https://codeforces.com/profile/{CODEFORCES}"><img src="codeforces.svg" alt="Codeforces rating history"></a></div>
