@@ -8,7 +8,7 @@ CF Rivals takes two handles, reads their submission histories through Retrofit, 
 
 ## Recent work · e-Sathi UP
 
-Our hackathon team built a prototype that helps people prepare documents for Uttar Pradesh welfare schemes. I worked on multilingual chat and voice playback. If a spoken reply fails, the app tries a second speech engine and keeps the text available if both fail. I added tests for that handoff and for cancelling playback. [Explore the prototype](https://github.com/SMH-2518/esathi-up-copilot) · [See my implementation and tests](https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12)
+Our hackathon team built a prototype that helps people prepare documents for Uttar Pradesh welfare schemes. I worked on multilingual chat and voice playback. If a spoken reply fails, the app tries a second speech engine and keeps the text available if both fail. I added tests for that handoff and for cancelling playback. [Watch the demo](https://github.com/SMH-2518/esathi-up-copilot/blob/main/recordings/demo.mp4) · [Explore the prototype](https://github.com/SMH-2518/esathi-up-copilot) · [See my implementation and tests](https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12)
 
 ## Contributions
 
