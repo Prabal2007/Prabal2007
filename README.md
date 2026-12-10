@@ -27,36 +27,25 @@ Each tool opens a piece of my work.
 
 ## Projects
 
-### CF Rivals · Kotlin for Android
+<a href="https://github.com/Prabal2007/CF-RIVALS"><img width="378" src="./assets/showcase/cf-rivals.svg" alt="CF Rivals for Android. See how two Codeforces submission histories become a practice list. Explore the repository."></a>
+<a href="https://github.com/SMH-2518/esathi-up-copilot/blob/main/recordings/demo.mp4"><img width="378" src="./assets/showcase/e-sathi.svg" alt="e-Sathi UP. A multilingual welfare-document prototype with voice and chat recovery. Watch the demo."></a>
 
-Two Codeforces handles go in. Out comes a list of problems your rival has solved that you can try next. Repeated accepted submissions count once. [Explore CF Rivals](https://github.com/Prabal2007/CF-RIVALS)
+<a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt"><img width="378" src="./assets/showcase/focusspace.svg" alt="FocusSpace. Explore the Kotlin implementation of the one-minute focus timer."></a>
+<a href="https://github.com/Prabal2007/Solution-Tech-Project"><img width="378" src="./assets/showcase/catalog.svg" alt="Product catalog. Explore the React storefront and paginated Flask API."></a>
 
-[![CF Rivals Android CI on main](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml/badge.svg?branch=main)](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml)
-
-<details>
-<summary>See how the battle log picks a problem</summary>
-
-[![Example from the CF Rivals tests. You solved A, B and C. Your rival solved B, C, D and E. The app suggests D and E.](./assets/cf-rivals.png)](https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/test/java/com/example/cfrivals/BattleLogCalculatorTest.kt)
-
-</details>
-
-### e-Sathi UP · Multilingual voice and chat
-
-Our hackathon team built a prototype that helps people prepare documents for Uttar Pradesh welfare schemes. I worked on voice playback and chat recovery. If one speech engine fails, the app tries the next and keeps the written reply available. [Watch the demo](https://github.com/SMH-2518/esathi-up-copilot/blob/main/recordings/demo.mp4) · [My implementation and tests](https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12)
+[![CF Rivals Android CI](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml/badge.svg?branch=main)](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml) · [Battle log unit test](https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/test/java/com/example/cfrivals/BattleLogCalculatorTest.kt) · [e-Sathi voice implementation and tests](https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12)
 
 ## Open source
 
-Recent merged pull requests I opened in other people's repositories.
+<a href="https://github.com/iiitl/StocksApp/pull/22"><img width="378" src="./assets/showcase/stocks.svg" alt="StocksApp ticker search. Open my merged pull request 22."></a>
+<a href="https://github.com/rkbinoymondal/Hack2Skill/pull/1"><img width="378" src="./assets/showcase/traffic.svg" alt="Hack2Skill vehicle counting. Open my merged pull request 1."></a>
 
-[![Recent merged contributions. Open the list for individual pull requests.](https://prabal2007.github.io/Prabal2007/merged.svg)](https://prabal2007.github.io/Prabal2007/#open-source)
+<a href="https://github.com/aeev07/Jaipur-Tourism-Site/pull/3"><img width="378" src="./assets/showcase/jaipur.svg" alt="Jaipur City Tourism live weather. Open my merged pull request 3."></a>
+<a href="https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1"><img width="378" src="./assets/showcase/pantry.svg" alt="SmartPantry Chef specification and presentation. Open my merged pull request 1."></a>
 
-<details>
-<summary>More work to explore</summary>
-
-- **Hack2Skill** uses vehicle counts in its traffic-image analysis results. [My contribution](https://github.com/rkbinoymondal/Hack2Skill/pull/1)
-- **FocusSpace** is a one-minute Android timer with an animated countdown. [Timer implementation](https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt)
-- **StocksApp** lets you search for a ticker from the home screen. [Android search contribution](https://github.com/iiitl/StocksApp/pull/22)
-- **Jaipur City Tourism** shows live weather on its home page. [Weather integration](https://github.com/aeev07/Jaipur-Tourism-Site/pull/3)
-- **SmartPantry Chef** documents the requirements behind our meal-planning project. [Specification and presentation](https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1)
-
-</details>
+<a href="https://prabal2007.github.io/Prabal2007/#open-source">
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://prabal2007.github.io/Prabal2007/merged-mobile.svg">
+    <img width="760" src="https://prabal2007.github.io/Prabal2007/merged.svg" alt="Recent public merges. Open the live timeline for dates and links to each pull request.">
+  </picture>
+</a>
