@@ -43,24 +43,6 @@ PROJECTS = [
         VIOLET,
         "Android",
     ),
-    (
-        "store",
-        "Product catalog",
-        ("Browse a React storefront backed by", "a paginated Flask API."),
-        ("React storefront", "with pagination"),
-        "JavaScript",
-        AMBER,
-        "Flask",
-    ),
-    (
-        "profile",
-        "Profile dashboard",
-        ("Turn public GitHub, LeetCode and", "Codeforces activity into daily charts."),
-        ("Daily coding", "activity charts"),
-        "Python",
-        SKY,
-        "GitHub Actions",
-    ),
 ]
 CONTRIBUTIONS = [
     (

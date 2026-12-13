@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0d1117">
-  <meta name="description" content="Prabal Verma’s Android projects, open-source contributions and competitive programming. Try the CF Rivals battle log and explore the code behind it.">
+  <meta name="description" content="Prabal Verma’s Android projects, open-source contributions and competitive programming. Try the CF Rivals battle log.">
   <title>Prabal Verma · Android development and open source</title>
   <link rel="icon" type="image/svg+xml" href="pv.svg">
-  <link rel="stylesheet" href="portfolio.css">
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=identity">
+  <script src="portfolio.js?v=identity" defer></script>
 </head>
 <body id="about">
 <a class="skip" href="#overview">Skip to content</a>
@@ -33,8 +33,8 @@
 
   <main id="overview">
     <picture class="terminal">
-      <source media="(max-width: 700px)" srcset="terminal-mobile.svg" width="420" height="216">
-      <img src="terminal.svg" width="1060" height="206" alt="Hi, I’m Prabal Verma. Android development, open source and competitive programming.">
+      <source media="(max-width: 700px)" srcset="terminal-mobile.svg?v=identity" width="420" height="216">
+      <img src="terminal.svg?v=identity" width="1060" height="206" alt="Prabal Verma · @Prabal2007. Android development, open source and competitive programming.">
     </picture>
     <div class="social">
       <a href="https://github.com/Prabal2007">
@@ -58,22 +58,16 @@
       </a>
     </div>
     <picture class="dashboard">
-      <source media="(max-width: 700px)" srcset="overview-mobile.svg" width="420" height="738">
-      <img src="overview.svg" width="1060" height="362" alt="{{OVERVIEW}}">
+      <source media="(max-width: 700px)" srcset="overview-mobile.svg?v=identity" width="420" height="738">
+      <img src="overview.svg?v=identity" width="1060" height="362" alt="{{OVERVIEW}}">
     </picture>
 
     <section id="work" aria-labelledby="work-heading">
       <div class="section-heading">
         <h2 id="work-heading">Built by me</h2>
-        <div class="filters" role="group" aria-label="Filter projects" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="android" aria-pressed="false">Android</button>
-          <button type="button" data-filter="web" aria-pressed="false">Web</button>
-        </div>
       </div>
-      <p class="sr-only" aria-live="polite" id="filter-status"></p>
       <div class="project-grid">
-        <article class="feature" data-platform="android" id="rivals-project">
+        <article class="feature" id="rivals-project">
           <div class="project">
             <h3 class="sr-only">CF Rivals</h3>
             <a class="poster" href="#cf-rivals"><img src="showcase/cf-rivals.svg" alt="CF Rivals for Android. Try the interactive battle log."></a>
@@ -98,19 +92,12 @@
             </details>
           </section>
         </article>
-        <article class="project" data-platform="android">
+        <article class="project focus-project">
           <h3 class="sr-only">FocusSpace</h3>
           <a class="poster" href="https://github.com/Prabal2007/FocusSpace_App"><img src="showcase/focusspace.svg" alt="FocusSpace. One-minute Android focus timer."></a>
           <div class="project-links">
-            <a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt">Kotlin countdown ↗</a>
-          </div>
-        </article>
-        <article class="project" data-platform="web">
-          <h3 class="sr-only">Product catalog</h3>
-          <a class="poster" href="https://github.com/Prabal2007/Solution-Tech-Project"><img src="showcase/catalog.svg" alt="Product catalog. A React storefront with a paginated Flask API."></a>
-          <div class="project-links">
-            <a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx">React storefront ↗</a>
-            <a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py">Flask API ↗</a>
+            <a href="https://github.com/Prabal2007/FocusSpace_App">FocusSpace repository ↗</a>
+            <a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt">Timer implementation ↗</a>
           </div>
         </article>
       </div>
@@ -155,9 +142,9 @@
       <div class="skills">
         <a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/main/java/com/example/cfrivals/Models/BattleLogCalculator.kt"><img loading="lazy" src="skills/kotlin.svg" alt="Kotlin · battle log logic" title="Kotlin · battle log logic"></a>
         <a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt"><img loading="lazy" src="skills/android.svg" alt="Android · focus timer" title="Android · focus timer"></a>
-        <a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx"><img loading="lazy" src="skills/react.svg" alt="React · product catalog" title="React · product catalog"></a>
+        <a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx"><img loading="lazy" src="skills/react.svg" alt="React · Solution-Tech-Project" title="React · Solution-Tech-Project"></a>
         <a href="https://github.com/SMH-2518/esathi-up-copilot/blob/db7b8d21a541f8105709fd34896276d95a3a7f12/tests/test_copilot_guided_flow.py"><img loading="lazy" src="skills/python.svg" alt="Python · multilingual voice and chat tests" title="Python · multilingual voice and chat tests"></a>
-        <a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py"><img loading="lazy" src="skills/flask.svg" alt="Flask · paginated products API" title="Flask · paginated products API"></a>
+        <a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py"><img loading="lazy" src="skills/flask.svg" alt="Flask · Solution-Tech-Project" title="Flask · Solution-Tech-Project"></a>
         <a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/.github/workflows/android-ci.yml"><img loading="lazy" src="skills/githubactions.svg" alt="GitHub Actions · Android build workflow" title="GitHub Actions · Android build workflow"></a>
       </div>
     </section>

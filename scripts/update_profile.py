@@ -61,8 +61,8 @@ def github_card():
     desktop, description = overview(metrics, history)
     mobile, _ = overview(metrics, history, mobile=True)
     images = {
-        "terminal.svg": masthead(False),
-        "terminal-mobile.svg": masthead(True),
+        "terminal.svg": masthead(False, GITHUB),
+        "terminal-mobile.svg": masthead(True, GITHUB),
         "overview.svg": desktop,
         "overview-mobile.svg": mobile,
         "github.svg": heatmap(history, False),

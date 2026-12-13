@@ -240,9 +240,9 @@ def focus(width):
         ("Practice", "Algorithms and contests"),
         ("Open source", "Multilingual voice & chat"),
     ]
-    art = label(19, 64, "$ cat focus.txt", 16, MUTED, mono=True)
+    art = f'<path d="M19 47H{width - 19}" stroke="#303b48"/>'
     for i, (left, right) in enumerate(topics):
-        y = 94 + 30 * i
+        y = 79 + 35 * i
         art += label(
             19,
             y,
@@ -284,7 +284,7 @@ def overview(metrics, history, mobile=False):
             )
         if i == 2:
             panel += label(
-                width - 18, 31, "Original repos · bytes", 13.5, MUTED, anchor="end"
+                width - 18, 31, "Non-fork repos · bytes", 13.5, MUTED, anchor="end"
             )
         body += group(x, y, panel + content)
     description = (

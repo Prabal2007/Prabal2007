@@ -11,31 +11,9 @@ comparison.addEventListener("change", updateComparison);
 for (const group of comparison.querySelectorAll("fieldset")) group.disabled = false;
 updateComparison();
 
-const filters = document.querySelector(".filters");
-const projects = [...document.querySelectorAll("[data-platform]")];
-function selectPlatform(platform) {
-  for (const button of filters.querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button.dataset.filter === platform));
-  }
-  for (const project of projects) {
-    project.hidden = platform !== "all" && project.dataset.platform !== platform;
-  }
-  const count = projects.filter(project => !project.hidden).length;
-  document.querySelector("#filter-status").textContent = count === 1 ? "1 project shown" : count + " projects shown";
-}
-filters.hidden = false;
-filters.addEventListener("click", event => {
-  const chosen = event.target.closest("button[data-filter]");
-  if (chosen) selectPlatform(chosen.dataset.filter);
-});
-
 function revealTarget() {
   const target = document.getElementById(location.hash.slice(1));
   if (!target) return;
-  if (target.closest("[data-platform]")?.hidden) {
-    selectPlatform("all");
-    target.scrollIntoView();
-  }
   if (target.id === "e-sathi" || target.id === "walkthrough") {
     document.querySelector("#walkthrough").open = true;
   } else if (target.id === "activity") {
