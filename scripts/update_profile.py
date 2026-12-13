@@ -7,25 +7,22 @@ import shutil
 import sys
 import textwrap
 import time
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime
 from html import escape
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
+from artwork import AMBER, CYAN, MUTED, ROOT, SKY, VIOLET, WHITE, label, svg
+from dashboard import Calendar, heatmap, overview
+from projects import project_cards
+from public_metrics import load_metrics
+from terminal import link_art, masthead
+
 GITHUB = "Prabal2007"
 CODEFORCES = "PRABAL4117"
 LEETCODE = "TLNfLt19Nh"
 TODAY = datetime.now(UTC).date()
-BASE_FONT = "Segoe UI,Arial,sans-serif"
-MONO = "Consolas,DejaVu Sans Mono,monospace"
-WHITE = "#faf8f4"
-MUTED = "#c0c3d5"
-VIOLET = "#bdaeff"
-AMBER = "#ffd195"
-SKY = "#a6caff"
 
 
 def fetch(url, payload=None, *, accept="application/json"):
@@ -46,44 +43,12 @@ def fetch(url, payload=None, *, accept="application/json"):
             time.sleep(3)
 
 
-def label(x, y, value, size, color=WHITE, weight=400, *, mono=False, anchor="start"):
-    face = MONO if mono else BASE_FONT
-    return (
-        f'<text x="{x}" y="{y}" fill="{color}" font-family="{face}" '
-        f'font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>'
-    )
-
-
-def svg(width, height, title, description, body):
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">'
-        f'<title id="title">{escape(title)}</title><desc id="desc">{escape(description)}</desc>'
-        f"{body}</svg>\n"
-    )
-
-
 def card_base(accent, shade):
     return f'''<defs><linearGradient id="bg" x2=".96" y2="1" gradientUnits="objectBoundingBox">
-        <stop stop-color="{shade}"/><stop offset="1" stop-color="#151824"/></linearGradient></defs>
-        <rect width="400" height="252" rx="18" fill="url(#bg)"/>
-        <rect x=".7" y=".7" width="398.6" height="250.6" rx="17.5" fill="none" stroke="{accent}" stroke-opacity=".52"/>
+        <stop stop-color="{shade}"/><stop offset="1" stop-color="#11171f"/></linearGradient></defs>
+        <rect width="400" height="252" rx="10" fill="url(#bg)"/>
+        <rect x=".7" y=".7" width="398.6" height="250.6" rx="9.5" fill="none" stroke="{accent}" stroke-opacity=".52"/>
         <path d="M25 214H375" stroke="{accent}" stroke-opacity=".24"/>'''
-
-
-class Calendar(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.days = {}
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if (
-            tag == "td"
-            and a.get("data-date")
-            and a.get("data-level") in ["0", "1", "2", "3", "4"]
-        ):
-            self.days[date.fromisoformat(a["data-date"])] = int(a["data-level"])
 
 
 def github_card():
@@ -91,80 +56,23 @@ def github_card():
     calendar.feed(
         fetch(f"https://github.com/users/{GITHUB}/contributions", accept="text/html")
     )
-    start = TODAY - timedelta(days=(TODAY.weekday() + 1) % 7 + 15 * 7)
-    history = [start + timedelta(days=i) for i in range((TODAY - start).days + 1)]
-    if any(day not in calendar.days for day in history):
-        raise ValueError("Incomplete public contribution calendar")
-    active = sum(calendar.days[day] > 0 for day in history)
-    colors = ["#26293c", "#474167", "#7567a8", "#ae99e7", "#e5d4ff"]
-    mosaic = []
-    for i, day in enumerate(history):
-        mosaic.append(
-            f'<rect x="{627 + i // 7 * 18}" y="{90 + i % 7 * 15}" width="13" height="11" rx="2.5" fill="{colors[calendar.days[day]]}"/>'
-        )
-    art = """<defs>
-      <linearGradient id="wash" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#101520"/><stop offset=".53" stop-color="#1e2039"/><stop offset="1" stop-color="#3c2e47"/></linearGradient>
-      <linearGradient id="ribbon" x2="1" y2=".15"><stop stop-color="#778dd7"/><stop offset=".55" stop-color="#bc99ee"/><stop offset="1" stop-color="#f9c58c"/></linearGradient>
-      <radialGradient id="bloom" cx=".75" cy=".05" r=".85"><stop stop-color="#8067aa" stop-opacity=".19"/><stop offset="1" stop-color="#8067aa" stop-opacity="0"/></radialGradient>
-      <clipPath id="frame"><rect width="960" height="250" rx="22"/></clipPath></defs>
-      <style>@keyframes travel{to{stroke-dashoffset:-448}}.trace{animation:travel 12s linear infinite}@media(prefers-reduced-motion:reduce){.trace{animation:none}}</style>
-      <g clip-path="url(#frame)"><rect width="960" height="250" fill="url(#wash)"/><rect width="960" height="250" fill="url(#bloom)"/>"""
-    for j in range(9):
-        path = f"M{-140 + j * 8} {282 + j * 7} C160 {120 + j * 6},372 {397 + j * 8},538 {171 + j * 5} S743 {46 + j * 6},831 {-80 + j * 6}"
-        art += f'<path d="{path}" fill="none" stroke="url(#ribbon)" stroke-opacity=".41" stroke-width="1.3"/>'
-        if j == 4:
-            art += f'<path class="trace" d="{path}" fill="none" stroke="url(#ribbon)" stroke-width="2.2" stroke-dasharray="28 420" stroke-linecap="round"/>'
-    art += '<rect x="599" y="28" width="333" height="194" rx="15" fill="#171a29" stroke="#58506b"/><rect x="41" y="45" width="28" height="3" fill="#ffd195"/>'
-    art += label(80, 51, "@PRABAL2007", 16, AMBER, 600, mono=True)
-    art += label(37, 126, "Prabal Verma", 64, WHITE, 700)
-    art += label(42, 168, "Android developer", 28, VIOLET, 600)
-    art += label(42, 199, "Competitive programming & open source", 21, MUTED)
-    art += label(626, 64, "GitHub activity", 22, WHITE, 650)
-    art += label(906, 63, "16 WEEKS", 12, SKY, 600, mono=True, anchor="end")
-    art += "".join(mosaic)
-    art += label(626, 209, f"{active} active days", 14, MUTED)
-    art += label(
-        906, 209, TODAY.strftime("%d %b %Y"), 13, MUTED, mono=True, anchor="end"
-    )
-    art += "</g>"
-    result = svg(
-        960,
-        250,
-        "Prabal Verma | Android developer",
-        f"Public GitHub contribution calendar for the last sixteen calendar weeks, including this week. {active} active days.",
-        art,
-    )
-    mobile = (
-        '<defs><linearGradient id="mobile-wash" x2="1" y2=".8">'
-        '<stop stop-color="#29263d"/><stop offset="1" stop-color="#151b2a"/>'
-        '</linearGradient></defs><rect width="400" height="310" rx="18" fill="url(#mobile-wash)"/>'
-    )
-    mobile += label(24, 33, "@PRABAL2007", 14, AMBER, 650, mono=True)
-    mobile += label(22, 82, "Prabal Verma", 49, WHITE, 700)
-    mobile += label(24, 112, "Android developer", 22, VIOLET, 650)
-    mobile += label(24, 137, "Competitive programming & open source", 17, MUTED)
-    mobile += '<path d="M24 156H376" stroke="#4a435c"/>'
-    mobile += label(24, 184, "GitHub activity", 19, WHITE, 650)
-    mobile += label(375, 183, "16 WEEKS", 12, SKY, 650, mono=True, anchor="end")
-    mobile += (
-        '<g transform="translate(24 198) scale(1.22 .75) translate(-627 -90)">'
-        + "".join(mosaic)
-        + "</g>"
-    )
-    mobile += label(24, 293, f"{active} active days", 14, MUTED)
-    mobile += label(
-        375, 293, TODAY.strftime("%d %b %Y"), 13, MUTED, mono=True, anchor="end"
-    )
-    return {
-        "assets/github.svg": result,
-        "assets/github-mobile.svg": svg(
-            400,
-            310,
-            "Prabal Verma",
-            "Android development, competitive programming and sixteen weeks of public GitHub activity.",
-            mobile,
-        ),
-    }, {}
+    history = calendar.history(TODAY)
+    metrics = load_metrics(fetch, GITHUB)
+    desktop, description = overview(metrics, history)
+    mobile, _ = overview(metrics, history, mobile=True)
+    images = {
+        "terminal.svg": masthead(False),
+        "terminal-mobile.svg": masthead(True),
+        "overview.svg": desktop,
+        "overview-mobile.svg": mobile,
+        "github.svg": heatmap(history, False),
+        "github-mobile.svg": heatmap(history, True),
+        **link_art(),
+        **project_cards(),
+    }
+    merged_cards, sections = merged_work(metrics["pull_requests"])
+    images.update(merged_cards)
+    return images, {**sections, "overview": escape(description)}
 
 
 def codeforces_card():
@@ -189,7 +97,7 @@ def codeforces_card():
     ]
     points = " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
     x, y = coords[-1]
-    art = card_base(SKY, "#243045")
+    art = card_base(CYAN, "#10242e")
     art += label(24, 40, "Codeforces", 27, WHITE, 700) + label(
         375, 39, CODEFORCES, 13, SKY, 650, mono=True, anchor="end"
     )
@@ -202,14 +110,14 @@ def codeforces_card():
     art += label(283, 89, len(contests), 25, SKY, 700) + label(
         283, 114, "CONTESTS", 12, MUTED, 650, mono=True
     )
-    art += '<path d="M26 150H374 M26 175H374" stroke="#42495f" stroke-width="1"/>'
-    art += f'<polygon points="26,179 {points} {x:.1f},179" fill="#9dbdf7" opacity=".14"/><polyline points="{points}" stroke="{SKY}" stroke-width="2.7" fill="none" stroke-linejoin="round"/><circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{AMBER}"/>'
+    art += '<path d="M26 150H374 M26 175H374" stroke="#2a414f" stroke-width="1"/>'
+    art += f'<polygon points="26,179 {points} {x:.1f},179" fill="#3cdef1" opacity=".14"/><polyline points="{points}" stroke="{CYAN}" stroke-width="2.7" fill="none" stroke-linejoin="round"/><circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{AMBER}"/>'
     art += label(25, 199, f"Rating after the last {len(shown)} contests", 14, MUTED)
     art += label(24, 237, "VIEW CONTEST HISTORY", 13, SKY, 650, mono=True) + label(
         375, 237, TODAY.strftime("%d %b %Y"), 12, MUTED, mono=True, anchor="end"
     )
     return {
-        "assets/codeforces.svg": svg(
+        "codeforces.svg": svg(
             400,
             252,
             "Codeforces rating history",
@@ -242,11 +150,11 @@ def leetcode_card():
         p["difficulty"]: int(p["count"])
         for p in user["submitStatsGlobal"]["acSubmissionNum"]
     }
-    groups = [("Easy", SKY), ("Medium", AMBER), ("Hard", "#f59fae")]
+    groups = [("Easy", CYAN), ("Medium", AMBER), ("Hard", "#f59fae")]
     total = counts["All"]
     if min(counts.values()) < 0 or total != sum(counts[k] for k, _ in groups):
         raise ValueError("Incomplete LeetCode difficulty counts")
-    art = card_base(AMBER, "#342b32")
+    art = card_base(AMBER, "#25212c")
     art += label(24, 40, "LeetCode", 27, WHITE, 700) + label(
         375, 39, LEETCODE, 13, AMBER, 650, mono=True, anchor="end"
     )
@@ -319,16 +227,21 @@ def leetcode_card():
     if accepted:
         practice_rows.insert(0, ("LATEST ACCEPTED", latest["title"]))
     return {
-        "assets/leetcode.svg": svg(400, 252, "LeetCode problem solving", text, art),
-        "assets/practice.svg": activity_strip("LeetCode activity", practice_rows, AMBER),
+        "leetcode.svg": svg(400, 252, "LeetCode problem solving", text, art),
+        "practice.svg": activity_strip("LeetCode activity", practice_rows, AMBER),
+        "practice-mobile.svg": activity_strip(
+            "LeetCode activity", practice_rows, AMBER, mobile=True
+        ),
     }, {"challenge": caption}
 
 
-def activity_strip(title, rows, accent):
-    height = 14 + 38 * len(rows)
-    art = f'<rect x=".6" y=".6" width="758.8" height="{height - 1.2}" rx="12" fill="#1b1e2d" stroke="#464055"/>'
+def activity_strip(title, rows, accent, *, mobile=False):
+    width = 420 if mobile else 760
+    step = 62 if mobile else 38
+    height = 14 + step * len(rows)
+    art = f'<rect x=".6" y=".6" width="{width - 1.2}" height="{height - 1.2}" rx="10" fill="#151b23" stroke="#34404c"/>'
     for i, (tag, value) in enumerate(rows):
-        y = 30 + i * 38
+        y = 30 + i * step
         art += label(
             17,
             y,
@@ -339,10 +252,15 @@ def activity_strip(title, rows, accent):
             mono=True,
         )
         art += label(
-            210, y, textwrap.shorten(value, width=53, placeholder="…"), 17, WHITE, 600
+            17 if mobile else 210,
+            y + 23 if mobile else y,
+            textwrap.shorten(value, width=36 if mobile else 53, placeholder="…"),
+            17,
+            WHITE,
+            600,
         )
     return svg(
-        760, height, title, ". ".join(f"{tag}: {value}" for tag, value in rows), art
+        width, height, title, ". ".join(f"{tag}: {value}" for tag, value in rows), art
     )
 
 
@@ -350,18 +268,18 @@ def merge_timeline(entries, *, mobile=False):
     width = 400 if mobile else 760
     row_height = 66
     height = 67 + row_height * len(entries)
-    body = f'<rect x=".6" y=".6" width="{width - 1.2}" height="{height - 1.2}" rx="17" fill="#191c2a" stroke="#41465a"/>'
+    body = f'<rect x=".6" y=".6" width="{width - 1.2}" height="{height - 1.2}" rx="10" fill="#151b23" stroke="#34404c"/>'
     body += label(20, 36, "Recent merges", 23, WHITE, 700)
     body += label(
         width - 18, 35, "GITHUB ACTIVITY", 12, VIOLET, 650, mono=True, anchor="end"
     )
-    body += f'<path d="M15 51H{width - 15}" stroke="#33384a"/>'
-    body += f'<path d="M27 68V{height - 27}" stroke="#7969a6" stroke-width="2.2"/>'
+    body += f'<path d="M15 51H{width - 15}" stroke="#303b48"/>'
+    body += f'<path d="M27 68V{height - 27}" stroke="#458b99" stroke-width="2.2"/>'
     for index, (project, title, merged_on) in enumerate(entries):
         y = 80 + row_height * index
-        body += f'<path d="M27 {y + 15}q0-8 8-12l7-4" fill="none" stroke="#ac99df" stroke-width="2.2"/>'
-        body += f'<circle cx="27" cy="{y + 15}" r="4" fill="#191c2a" stroke="#c1aff0" stroke-width="2"/>'
-        body += f'<circle cx="42" cy="{y - 1}" r="4" fill="#ffd195"/>'
+        body += f'<path d="M27 {y + 15}q0-8 8-12l7-4" fill="none" stroke="#59cddb" stroke-width="2.2"/>'
+        body += f'<circle cx="27" cy="{y + 15}" r="4" fill="#151b23" stroke="#4cdfed" stroke-width="2"/>'
+        body += f'<circle cx="42" cy="{y - 1}" r="4" fill="#c595ff"/>'
         body += label(
             56,
             y,
@@ -395,22 +313,11 @@ def merge_timeline(entries, *, mobile=False):
     return svg(width, height, "Recent merged pull requests", description, body)
 
 
-def merged_work():
-    params = urlencode(
-        {
-            "q": f"author:{GITHUB} is:pr is:merged is:public -user:{GITHUB}",
-            "sort": "updated",
-            "order": "desc",
-            "per_page": 50,
-        }
-    )
-    data = json.loads(fetch("https://api.github.com/search/issues?" + params))
-    if data.get("incomplete_results") or not data.get("items"):
-        raise ValueError("Incomplete public pull request search")
+def merged_work(pull_requests):
     rows = []
     summaries = []
     recent = sorted(
-        data["items"], key=lambda item: item["pull_request"]["merged_at"], reverse=True
+        pull_requests, key=lambda item: item["pull_request"]["merged_at"], reverse=True
     )[:3]
     for item in recent:
         url = item["html_url"]
@@ -425,8 +332,8 @@ def merged_work():
             f'<li><a href="{url}"><span>{escape(project)}</span><time datetime="{merged_on.isoformat()}">{merged_on.strftime("%d %b %Y")}</time><strong>{title}</strong></a></li>'
         )
     return {
-        "assets/merged.svg": merge_timeline(summaries),
-        "assets/merged-mobile.svg": merge_timeline(summaries, mobile=True),
+        "merged.svg": merge_timeline(summaries),
+        "merged-mobile.svg": merge_timeline(summaries, mobile=True),
     }, {"merged": '<ol class="merges">\n' + "\n".join(rows) + "\n</ol>"}
 
 
@@ -437,7 +344,6 @@ def main():
         ("github", github_card),
         ("codeforces", codeforces_card),
         ("leetcode", leetcode_card),
-        ("merged", merged_work),
     ):
         try:
             images, markup = source()
@@ -468,6 +374,7 @@ def main():
 
     values = {
         "DATE": TODAY.isoformat(),
+        "OVERVIEW": sections["overview"],
         "MERGES": sections["merged"],
         "PRACTICE": sections["challenge"],
         "YOU": problem_inputs("you", "ABC"),

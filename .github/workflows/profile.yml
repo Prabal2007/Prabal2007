@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/update_profile.py'
+      - 'scripts/**'
       - 'portfolio/**'
       - 'assets/showcase/**'
       - 'assets/skills/**'

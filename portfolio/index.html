@@ -3,80 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10121c">
-  <meta name="description" content="Prabal Verma builds Android apps and contributes to multilingual web tools. Explore working examples, implementation decisions and public contributions.">
-  <title>Prabal Verma — Software development</title>
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Prabal Verma’s Android projects, open-source contributions and competitive programming. Try the CF Rivals battle log and explore the code behind it.">
+  <title>Prabal Verma · Android development and open source</title>
   <link rel="icon" type="image/svg+xml" href="pv.svg">
   <link rel="stylesheet" href="portfolio.css">
   <script src="portfolio.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#about">Skip to content</a>
-<header class="topbar">
-  <a class="signature" href="#about"><img src="pv.svg" alt="" width="34" height="34">Prabal Verma</a>
-  <nav aria-label="Portfolio"><a href="#work">Built by me</a><a href="#open-source">Contributed by me</a><a href="#skills">Skills</a><a href="#practice">Practice</a><a href="https://github.com/Prabal2007">GitHub ↗</a></nav>
-</header>
-<main>
-  <section class="intro" id="about" aria-labelledby="intro-title">
-    <div class="intro-copy"><p class="role">Kotlin / Android</p>
-      <h1 id="intro-title">Prabal <span>Verma</span></h1>
-      <p class="lede">I build Android apps in Kotlin and contribute to multilingual web tools.</p>
-      <p>I enjoy turning a question from everyday use into something I can test. In CF Rivals, that means finding a good practice problem after a contest. In e-Sathi UP, it means keeping the reply readable when the audio stops.</p>
-      <div class="actions"><a class="button" href="#work">Built by me <span aria-hidden="true">↓</span></a><a class="under" href="https://www.linkedin.com/in/prabal-verma-b28a4a283/">LinkedIn ↗</a></div>
-    </div>
-    <section class="lab" id="cf-rivals" aria-labelledby="lab-title">
-      <div class="lab-bar"><span>CF Rivals</span><span>Interactive demo</span></div>
-      <h2 id="lab-title">What should I try next?</h2>
-      <p>Change either player’s solved problems to see the practice list update.</p>
-      <div id="comparison">
-        <fieldset disabled><legend>You solved</legend><div class="problems">{{YOU}}</div></fieldset>
-        <fieldset disabled><legend>Rival solved</legend><div class="problems">{{RIVAL}}</div></fieldset>
-        <div class="lab-result" aria-live="polite" aria-atomic="true"><span>Try next</span><output id="next-problems">D, E</output></div>
+<body id="about">
+<a class="skip" href="#overview">Skip to content</a>
+<div class="layout">
+  <header class="profile">
+    <div class="identity">
+      <img class="avatar" src="pv.svg" width="220" height="220" alt="">
+      <div>
+        <h1>Prabal Verma</h1>
+        <a class="handle" href="https://github.com/Prabal2007">@Prabal2007</a>
       </div>
-      <noscript><p>The example shows D and E. Enable JavaScript to change the comparison.</p></noscript>
-      <a class="lab-link" href="https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/test/java/com/example/cfrivals/BattleLogCalculatorTest.kt">Read the test behind this example ↗</a>
-    </section>
-  </section>
-
-  <section id="work" class="section"><div class="section-heading"><h2>Built by me</h2>
-    <div class="filters" role="group" aria-label="Filter projects" hidden>
-      <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="android" aria-pressed="false">Android</button><button type="button" data-filter="web" aria-pressed="false">Web</button>
-    </div></div><p class="sr-only" aria-live="polite" id="filter-status"></p>
-    <div class="project-grid">
-      <article class="project feature" data-platform="android" id="rivals-project"><a class="poster" href="#cf-rivals"><picture><source media="(max-width: 640px)" srcset="showcase/cf-rivals.svg"><img src="showcase/cf-rivals-wide.svg" alt="CF Rivals. Try the interactive battle log."></picture></a><h3 class="sr-only">CF Rivals</h3><p>A Codeforces rivalry dashboard that turns two submission histories into a practice list.</p>
-        <details><summary>How the battle log works</summary><p>The app filters for accepted submissions, identifies each problem by its contest and index, and excludes anything the current player has solved. Repeated submissions produce a single suggestion.</p></details>
-        <div class="project-links"><a href="#cf-rivals">Try the comparison</a><a href="https://github.com/Prabal2007/CF-RIVALS">Source ↗</a><a href="https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml">Build ↗</a></div>
-      </article>
-      <article class="project small" data-platform="android"><a class="poster" href="https://github.com/Prabal2007/FocusSpace_App"><img src="showcase/focusspace.svg" alt="FocusSpace. Explore the repository."></a><h3 class="sr-only">FocusSpace</h3><p>A one-minute focus timer with a pulsing countdown and a dedicated completion screen.</p><div class="project-links"><a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt">Timer implementation ↗</a></div></article>
-      <article class="project small" data-platform="web"><a class="poster" href="https://github.com/Prabal2007/Solution-Tech-Project"><img src="showcase/catalog.svg" alt="Product catalog. Explore the repository."></a><h3 class="sr-only">Product catalog</h3><p>A React storefront backed by a paginated Flask API. Each response includes the product page and the total count.</p><div class="project-links"><a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx">Storefront ↗</a><a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py">API ↗</a></div></article>
     </div>
-  </section>
-  <section id="open-source" class="section"><div class="section-heading"><h2>Contributed by me</h2></div>
-      <article class="project feature" id="e-sathi"><a class="poster" href="#walkthrough"><picture><source media="(max-width: 640px)" srcset="showcase/e-sathi.svg"><img src="showcase/e-sathi-wide.svg" alt="e-Sathi UP. Watch the team prototype."></picture></a><h3 class="sr-only">e-Sathi UP</h3><p>Our team built a prototype that helps people prepare documents for Uttar Pradesh welfare schemes. I worked on multilingual chat and voice recovery.</p>
-        <details id="walkthrough"><summary>Watch the prototype walkthrough</summary>
-          <video controls playsinline preload="none" aria-label="Recorded e-Sathi UP prototype walkthrough"><source src="https://raw.githubusercontent.com/SMH-2518/esathi-up-copilot/main/recordings/demo.mp4" type="video/mp4"></video>
-          <p>If the first speech engine fails, the app tries another. The written reply stays available when both fail. The tests also cover cancellation and a delayed callback from an earlier playback request.</p>
-        </details>
-        <div class="project-links"><a href="https://github.com/SMH-2518/esathi-up-copilot/blob/main/recordings/demo.mp4">Open recording ↗</a><a href="https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12">My implementation ↗</a></div>
+    <p>I build Android apps in Kotlin and contribute to multilingual web tools.</p>
+    <nav aria-label="Portfolio">
+      <a href="#overview">Overview</a>
+      <a href="#work">Projects</a>
+      <a href="#open-source">Contributions</a>
+      <a href="#skills">Skills</a>
+      <a href="#practice">Practice</a>
+    </nav>
+  </header>
+
+  <main id="overview">
+    <picture class="terminal">
+      <source media="(max-width: 700px)" srcset="terminal-mobile.svg" width="420" height="216">
+      <img src="terminal.svg" width="1060" height="206" alt="Hi, I’m Prabal Verma. Android development, open source and competitive programming.">
+    </picture>
+    <div class="social">
+      <a href="https://github.com/Prabal2007">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+          <path d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.57.1.78-.25.78-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18A11 11 0 0 1 12 6.33c.97 0 1.95.13 2.87.39 2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.15c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/>
+        </svg>GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/prabal-verma-b28a4a283/"><span class="linkedin" aria-hidden="true">in</span>LinkedIn</a>
+      <a href="https://leetcode.com/u/TLNfLt19Nh/">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke-linecap="round" stroke-width="3" aria-hidden="true">
+          <path d="M15 2 4 13q-2 2 0 4l4 4q2 2 4 0l3-3M8 9q4-5 9 0" stroke="#ffba55"/>
+          <path d="M11.5 14h9" stroke="#ccd4e0"/>
+        </svg>LeetCode
+      </a>
+      <a href="https://codeforces.com/profile/PRABAL4117">
+        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+          <rect x="1" y="6" width="5" height="13" rx="1" fill="#ffd065"/>
+          <rect x="7.5" y="1" width="5" height="18" rx="1" fill="#64b9fa"/>
+          <rect x="14" y="9" width="5" height="10" rx="1" fill="#f17b89"/>
+        </svg>Codeforces
+      </a>
+    </div>
+    <picture class="dashboard">
+      <source media="(max-width: 700px)" srcset="overview-mobile.svg" width="420" height="738">
+      <img src="overview.svg" width="1060" height="362" alt="{{OVERVIEW}}">
+    </picture>
+
+    <section id="work" aria-labelledby="work-heading">
+      <div class="section-heading">
+        <h2 id="work-heading">Built by me</h2>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="android" aria-pressed="false">Android</button>
+          <button type="button" data-filter="web" aria-pressed="false">Web</button>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" id="filter-status"></p>
+      <div class="project-grid">
+        <article class="feature" data-platform="android" id="rivals-project">
+          <div class="project">
+            <h3 class="sr-only">CF Rivals</h3>
+            <a class="poster" href="#cf-rivals"><img src="showcase/cf-rivals.svg" alt="CF Rivals for Android. Try the interactive battle log."></a>
+            <div class="project-links">
+              <a href="https://github.com/Prabal2007/CF-RIVALS">Source ↗</a>
+              <a href="https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml">Android build ↗</a>
+              <a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/test/java/com/example/cfrivals/BattleLogCalculatorTest.kt">Tests ↗</a>
+            </div>
+          </div>
+          <section class="lab" id="cf-rivals" aria-labelledby="lab-title">
+            <h3 id="lab-title">Try the battle log</h3>
+            <p>Change either player’s solved problems to see what you could try next.</p>
+            <div id="comparison">
+              <fieldset disabled><legend>You solved</legend><div class="problems">{{YOU}}</div></fieldset>
+              <fieldset disabled><legend>Rival solved</legend><div class="problems">{{RIVAL}}</div></fieldset>
+              <div class="lab-result" aria-live="polite" aria-atomic="true"><span>Try next</span><output id="next-problems">D, E</output></div>
+            </div>
+            <noscript><p>Enable JavaScript to change the comparison.</p></noscript>
+            <details>
+              <summary>How it works</summary>
+              <p>I group accepted submissions by contest and problem index, then remove the ones you’ve solved. That leaves each new practice problem in the list exactly once.</p>
+            </details>
+          </section>
+        </article>
+        <article class="project" data-platform="android">
+          <h3 class="sr-only">FocusSpace</h3>
+          <a class="poster" href="https://github.com/Prabal2007/FocusSpace_App"><img src="showcase/focusspace.svg" alt="FocusSpace. One-minute Android focus timer."></a>
+          <div class="project-links">
+            <a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt">Kotlin countdown ↗</a>
+          </div>
+        </article>
+        <article class="project" data-platform="web">
+          <h3 class="sr-only">Product catalog</h3>
+          <a class="poster" href="https://github.com/Prabal2007/Solution-Tech-Project"><img src="showcase/catalog.svg" alt="Product catalog. A React storefront with a paginated Flask API."></a>
+          <div class="project-links">
+            <a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx">React storefront ↗</a>
+            <a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py">Flask API ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="open-source" aria-labelledby="contributions-heading">
+      <h2 id="contributions-heading">Contributed by me</h2>
+      <article class="project" id="e-sathi">
+        <h3 class="sr-only">e-Sathi UP</h3>
+        <a class="poster" href="#walkthrough">
+          <picture>
+            <source media="(max-width: 640px)" srcset="showcase/e-sathi.svg">
+            <img src="showcase/e-sathi-wide.svg" alt="e-Sathi UP. Watch our team’s multilingual welfare document assistant.">
+          </picture>
+        </a>
+        <div class="contribution-detail">
+          <p>I worked on keeping chat replies available when voice playback fails, and tested what happens when someone cancels a response or gets a delayed response from an earlier playback request.</p>
+          <details id="walkthrough">
+            <summary>Watch the prototype walkthrough</summary>
+            <video controls playsinline preload="none" aria-label="Recorded e-Sathi UP prototype walkthrough">
+              <source src="https://raw.githubusercontent.com/SMH-2518/esathi-up-copilot/main/recordings/demo.mp4" type="video/mp4">
+            </video>
+            <a href="https://github.com/SMH-2518/esathi-up-copilot/blob/main/recordings/demo.mp4">Open recording on GitHub ↗</a>
+          </details>
+          <a href="https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12">My implementation and tests ↗</a>
+        </div>
       </article>
-    <div class="contributions"><a href="https://github.com/iiitl/StocksApp/pull/22"><img loading="lazy" src="showcase/stocks.svg" alt="StocksApp ticker search. Open my merged pull request 22."></a>
-<a href="https://github.com/rkbinoymondal/Hack2Skill/pull/1"><img loading="lazy" src="showcase/traffic.svg" alt="Hack2Skill vehicle counting. Open my merged pull request 1."></a>
-<a href="https://github.com/aeev07/Jaipur-Tourism-Site/pull/3"><img loading="lazy" src="showcase/jaipur.svg" alt="Jaipur City Tourism live weather. Open my merged pull request 3."></a>
-<a href="https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1"><img loading="lazy" src="showcase/pantry.svg" alt="SmartPantry Chef specification and presentation. Open my merged pull request 1."></a></div>
-    <div class="split"><h3>Recent merges</h3><div>{{MERGES}}</div></div>
-  </section>
-  <section id="skills" class="section"><div class="section-heading"><h2>Skills in practice</h2></div><div class="skills"><a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/main/java/com/example/cfrivals/Models/BattleLogCalculator.kt"><img loading="lazy" src="skills/kotlin.svg" alt="Kotlin · battle log logic" title="Kotlin · battle log logic"></a>
-<a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt"><img loading="lazy" src="skills/android.svg" alt="Android · focus timer" title="Android · focus timer"></a>
-<a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx"><img loading="lazy" src="skills/react.svg" alt="React · product catalog" title="React · product catalog"></a>
-<a href="https://github.com/SMH-2518/esathi-up-copilot/blob/db7b8d21a541f8105709fd34896276d95a3a7f12/tests/test_copilot_guided_flow.py"><img loading="lazy" src="skills/python.svg" alt="Python · multilingual voice and chat tests" title="Python · multilingual voice and chat tests"></a>
-<a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py"><img loading="lazy" src="skills/flask.svg" alt="Flask · paginated products API" title="Flask · paginated products API"></a>
-<a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/.github/workflows/android-ci.yml"><img loading="lazy" src="skills/githubactions.svg" alt="GitHub Actions · Android build workflow" title="GitHub Actions · Android build workflow"></a></div></section>
-  <section id="practice" class="section"><div class="section-heading"><h2>Competitive programming</h2><p class="updated">Updated {{DATE}} UTC</p></div>
-    <div class="stat-grid"><a href="https://leetcode.com/u/TLNfLt19Nh/"><img src="leetcode.svg" alt="LeetCode problem counts by difficulty for TLNfLt19Nh"></a><a href="https://codeforces.com/profile/PRABAL4117"><img src="codeforces.svg" alt="Codeforces rating and recent contest history for PRABAL4117"></a></div>
-    <div class="practice-links">{{PRACTICE}}</div>
-    <details class="calendar" id="activity"><summary>GitHub activity over the last 16 weeks</summary><picture><source media="(max-width: 640px)" srcset="github-mobile.svg"><img src="github.svg" alt="Public GitHub contributions over the last sixteen weeks."></picture></details>
-  </section>
-</main>
-<footer><span>Prabal Verma</span><div><a href="https://github.com/Prabal2007">GitHub ↗</a><a href="https://www.linkedin.com/in/prabal-verma-b28a4a283/">LinkedIn ↗</a><a href="#about">Back to top ↑</a></div></footer>
+      <div class="contributions">
+        <a href="https://github.com/iiitl/StocksApp/pull/22"><img loading="lazy" src="showcase/stocks.svg" alt="StocksApp ticker search. Merged pull request 22."></a>
+        <a href="https://github.com/rkbinoymondal/Hack2Skill/pull/1"><img loading="lazy" src="showcase/traffic.svg" alt="Hack2Skill vehicle counting. Merged pull request 1."></a>
+        <a href="https://github.com/aeev07/Jaipur-Tourism-Site/pull/3"><img loading="lazy" src="showcase/jaipur.svg" alt="Jaipur City Tourism live weather. Merged pull request 3."></a>
+        <a href="https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1"><img loading="lazy" src="showcase/pantry.svg" alt="SmartPantry Chef specification and presentation. Merged pull request 1."></a>
+      </div>
+      <div class="recent">
+        <h3>Recent merges</h3>
+        {{MERGES}}
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills in practice</h2>
+      <div class="skills">
+        <a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/main/java/com/example/cfrivals/Models/BattleLogCalculator.kt"><img loading="lazy" src="skills/kotlin.svg" alt="Kotlin · battle log logic" title="Kotlin · battle log logic"></a>
+        <a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt"><img loading="lazy" src="skills/android.svg" alt="Android · focus timer" title="Android · focus timer"></a>
+        <a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx"><img loading="lazy" src="skills/react.svg" alt="React · product catalog" title="React · product catalog"></a>
+        <a href="https://github.com/SMH-2518/esathi-up-copilot/blob/db7b8d21a541f8105709fd34896276d95a3a7f12/tests/test_copilot_guided_flow.py"><img loading="lazy" src="skills/python.svg" alt="Python · multilingual voice and chat tests" title="Python · multilingual voice and chat tests"></a>
+        <a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py"><img loading="lazy" src="skills/flask.svg" alt="Flask · paginated products API" title="Flask · paginated products API"></a>
+        <a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/.github/workflows/android-ci.yml"><img loading="lazy" src="skills/githubactions.svg" alt="GitHub Actions · Android build workflow" title="GitHub Actions · Android build workflow"></a>
+      </div>
+    </section>
+
+    <section id="practice" aria-labelledby="practice-heading">
+      <div class="section-heading">
+        <h2 id="practice-heading">Competitive programming</h2>
+        <p class="updated">Updated {{DATE}} UTC</p>
+      </div>
+      <div class="stat-grid">
+        <a href="https://leetcode.com/u/TLNfLt19Nh/"><img src="leetcode.svg" alt="LeetCode problem counts by difficulty for TLNfLt19Nh"></a>
+        <a href="https://codeforces.com/profile/PRABAL4117"><img src="codeforces.svg" alt="Codeforces rating and recent contest history for PRABAL4117"></a>
+      </div>
+      <div class="practice-links">{{PRACTICE}}</div>
+      <details class="calendar" id="activity">
+        <summary>GitHub activity over the last 16 weeks</summary>
+        <picture>
+          <source media="(max-width: 640px)" srcset="github-mobile.svg">
+          <img src="github.svg" alt="Public GitHub contributions over the last sixteen weeks.">
+        </picture>
+      </details>
+    </section>
+    <footer>
+      <a href="https://github.com/Prabal2007/Prabal2007">Profile source ↗</a>
+      <a href="#about">Back to top ↑</a>
+    </footer>
+  </main>
+</div>
 </body>
 </html>
