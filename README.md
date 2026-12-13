@@ -12,29 +12,57 @@
 ## Built by me
 
 <p align="center">
-<a href="https://github.com/Prabal2007/CF-RIVALS"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-rivals-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-rivals.svg?v=terminal" width="49%" alt="CF Rivals · Find Codeforces problems a rival solved that you can try next."></picture></a>
-<a href="https://github.com/Prabal2007/FocusSpace_App"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-focus-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-focus.svg?v=terminal" width="49%" alt="FocusSpace · A one-minute Android focus timer with a pulsing countdown."></picture></a>
+<a href="https://github.com/Prabal2007/CF-RIVALS"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-rivals-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-rivals.svg?v=work2" width="49%" alt="CF Rivals · Find Codeforces problems your rival has solved that you can try next."></picture></a>
+<a href="https://github.com/Prabal2007/FocusSpace_App"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-focus-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-focus.svg?v=work2" width="49%" alt="FocusSpace · Run a one-minute focus session with a pulsing countdown and a finish screen."></picture></a>
 </p>
 
-[Try the CF Rivals battle log](https://prabal2007.github.io/Prabal2007/#cf-rivals) · [View Android builds](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml) · [Explore my stack](https://prabal2007.github.io/Prabal2007/#skills)
+<p align="center">
+<a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/components/grid.jsx"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-solution-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-solution.svg?v=work2" width="49%" alt="Solution-Tech-Project · I built a sortable React grid and a Flask API that serves one page at a time."></picture></a>
+<a href="https://github.com/Prabal2007/sis-dashboard/blob/main/src/app/study-lounge/page.jsx"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-study-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-study.svg?v=work2" width="49%" alt="sis-dashboard · I paired a Pomodoro timer with flashcards for study sessions."></picture></a>
+</p>
+
+[Try CF Rivals](https://prabal2007.github.io/Prabal2007/#cf-rivals) · [Android builds](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml) · [Weekly progress pilot](https://github.com/Prabal2007/CF-RIVALS/commit/8e00d036733e3035f6ebb6d0858f855a3d71c23a) · [Skills](https://prabal2007.github.io/Prabal2007/#skills)
 
 ## Contributed by me
 
 <a href="https://prabal2007.github.io/Prabal2007/#e-sathi"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/showcase/e-sathi.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/showcase/e-sathi-wide.svg?v=terminal" width="100%" alt="e-Sathi UP · Our team built a welfare document guide. I contributed multilingual chat and voice recovery. Watch the prototype demo."></picture></a>
 
-[My voice recovery code and tests](https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12) · [Watch the demo](https://prabal2007.github.io/Prabal2007/#walkthrough)
+[My voice recovery code and tests](https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12) · [Watch the demo](https://prabal2007.github.io/Prabal2007/#walkthrough) · [Filter contributions by type](https://prabal2007.github.io/Prabal2007/#open-source)
 
 <p align="center">
-<a href="https://github.com/iiitl/StocksApp/pull/22"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-stocks-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-stocks.svg?v=terminal" width="49%" alt="StocksApp · My ticker search, merged in PR 22."></picture></a>
-<a href="https://github.com/rkbinoymondal/Hack2Skill/pull/1"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-traffic-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-traffic.svg?v=terminal" width="49%" alt="Hack2Skill · My vehicle counting contribution, merged in PR 1."></picture></a>
+<a href="https://github.com/rkbinoymondal/Traffic-Analysist/commit/d974c3dd1494c0a2524cd7f7e86a1d20c10eb193"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-camera-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-camera.svg?v=work2" width="49%" alt="Traffic-Analysist · I connected a CameraX preview to ONNX models in an Android traffic prototype."></picture></a>
+<a href="https://github.com/rkbinoymondal/Hack2Skill/pull/2"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-traffic-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-traffic.svg?v=work2" width="49%" alt="Hack2Skill · I added vehicle counts, traffic charts and a map with searchable hotspots."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/aeev07/Jaipur-Tourism-Site/pull/3"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-jaipur-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-jaipur.svg?v=terminal" width="49%" alt="Jaipur City Tourism · I added live weather in PR 3."></picture></a>
-<a href="https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-pantry-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-pantry.svg?v=terminal" width="49%" alt="SmartPantry Chef · I wrote requirements and prepared slides in PR 1."></picture></a>
+<a href="https://github.com/iiitl/StocksApp/pull/22"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-stocks-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-stocks.svg?v=work2" width="49%" alt="StocksApp · Users can now search by ticker and swipe down to refresh their quotes."></picture></a>
+<a href="https://github.com/aeev07/Jaipur-Tourism-Site/pull/7"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-jaipur-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-jaipur.svg?v=work2" width="49%" alt="Jaipur-Tourism-Site · I connected custom trip bookings to email confirmations and added weather."></picture></a>
 </p>
 
-<a href="https://prabal2007.github.io/Prabal2007/#open-source"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/merged-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/merged.svg?v=terminal" width="100%" alt="Recent public merges, with dates and links to the original pull requests."></picture></a>
+<p align="center">
+<a href="https://github.com/parasmgautam18/Prism-Games/commit/b09364ed1b0ebcdce2f340040bd087e7a915dae3"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-prism-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-prism.svg?v=work2" width="49%" alt="Prism-Games · I built Speed Typer, a timed word game that scores each correct entry."></picture></a>
+<a href="https://github.com/aeev07/Camaztoz/commit/87f5405d3531427343d9581cbff302c2ef6b9d82"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-camaz-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-camaz.svg?v=work2" width="49%" alt="Camaztoz · I implemented turn tracking and win and draw detection for tic-tac-toe."></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/parasmgautam18/optimization-wars/commit/6dd51503762e42751489ef2e78270df5a7c259aa"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-grid-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-grid.svg?v=work2" width="49%" alt="optimization-wars · I used a set to track cells visited during breadth-first search."></picture></a>
+<a href="https://github.com/Kaustubh-1-7/web3-activity-1/pull/44"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-voting-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-voting.svg?v=work2" width="49%" alt="web3-activity-1 · I wrote a voting contract that registers candidates and counts ballots."></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-pantry-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-pantry.svg?v=work2" width="100%" alt="SmartPantry-Chef · I documented the software requirements and prepared the presentation deck."></picture></a>
+</p>
+
+<details>
+<summary>Selected proposals closed without merge</summary>
+<ul>
+<li>Wanderlens · <a href="https://github.com/iiitl/Wanderlens/pull/45">Shimmer loading cards</a> and <a href="https://github.com/iiitl/Wanderlens/pull/44">password strength feedback</a></li>
+<li>Bash-Repo-2026 · <a href="https://github.com/iiitl/Bash-Repo-2026/pull/48">Resource alerts and file sorting</a></li>
+</ul>
+
+</details>
+
+<a href="https://prabal2007.github.io/Prabal2007/#open-source"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/merged-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/merged.svg?v=work2" width="100%" alt="Recent public merges, with dates and links to the original pull requests."></picture></a>
 
 ## Coding profiles
 
