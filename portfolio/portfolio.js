@@ -1,3 +1,16 @@
+const filters = document.querySelector(".work-filters");
+const cards = document.querySelectorAll("#open-source [data-kind]");
+const options = filters.querySelectorAll("button");
+for (const option of options) {
+  option.addEventListener("click", () => {
+    for (const other of options) other.setAttribute("aria-pressed", String(other === option));
+    for (const card of cards) {
+      card.hidden = option.dataset.show !== "all" && card.dataset.kind !== option.dataset.show;
+    }
+  });
+}
+filters.hidden = false;
+
 const comparison = document.querySelector("#comparison");
 const result = document.querySelector("#next-problems");
 
@@ -15,6 +28,10 @@ function revealTarget() {
   const target = document.getElementById(location.hash.slice(1));
   if (!target) return;
   if (target.id === "e-sathi" || target.id === "walkthrough") {
+    if (document.querySelector("#e-sathi").hidden) {
+      filters.querySelector('[data-show="all"]').click();
+      target.scrollIntoView();
+    }
     document.querySelector("#walkthrough").open = true;
   } else if (target.id === "activity") {
     document.querySelector("#activity").open = true;

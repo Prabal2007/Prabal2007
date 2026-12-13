@@ -7,8 +7,8 @@
   <meta name="description" content="Prabal Verma’s Android projects, open-source contributions and competitive programming. Try the CF Rivals battle log.">
   <title>Prabal Verma · Android development and open source</title>
   <link rel="icon" type="image/svg+xml" href="pv.svg">
-  <link rel="stylesheet" href="portfolio.css?v=identity">
-  <script src="portfolio.js?v=identity" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=work2">
+  <script src="portfolio.js?v=work2" defer></script>
 </head>
 <body id="about">
 <a class="skip" href="#overview">Skip to content</a>
@@ -21,7 +21,7 @@
         <a class="handle" href="https://github.com/Prabal2007">@Prabal2007</a>
       </div>
     </div>
-    <p>I build Android apps in Kotlin and contribute to multilingual web tools.</p>
+    <p>I build Android apps in Kotlin, work with React and Flask, and contribute to open source.</p>
     <nav aria-label="Portfolio">
       <a href="#overview">Overview</a>
       <a href="#work">Projects</a>
@@ -75,6 +75,7 @@
               <a href="https://github.com/Prabal2007/CF-RIVALS">Source ↗</a>
               <a href="https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml">Android build ↗</a>
               <a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/test/java/com/example/cfrivals/BattleLogCalculatorTest.kt">Tests ↗</a>
+              <a href="https://github.com/Prabal2007/CF-RIVALS/commit/8e00d036733e3035f6ebb6d0858f855a3d71c23a">Weekly progress on the pilot branch ↗</a>
             </div>
           </div>
           <section class="lab" id="cf-rivals" aria-labelledby="lab-title">
@@ -100,12 +101,18 @@
             <a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt">Timer implementation ↗</a>
           </div>
         </article>
+        {{WEB}}
       </div>
     </section>
 
     <section id="open-source" aria-labelledby="contributions-heading">
       <h2 id="contributions-heading">Contributed by me</h2>
-      <article class="project" id="e-sathi">
+      <div class="work-filters" role="group" aria-label="Filter contributions" hidden>
+        <button type="button" data-show="all" aria-pressed="true">All contributions</button>
+        <button type="button" data-show="commit" aria-pressed="false">Direct commits</button>
+        <button type="button" data-show="merged" aria-pressed="false">Merged PRs</button>
+      </div>
+      <article class="project" id="e-sathi" data-kind="commit">
         <h3 class="sr-only">e-Sathi UP</h3>
         <a class="poster" href="#walkthrough">
           <picture>
@@ -114,7 +121,7 @@
           </picture>
         </a>
         <div class="contribution-detail">
-          <p>I worked on keeping chat replies available when voice playback fails, and tested what happens when someone cancels a response or gets a delayed response from an earlier playback request.</p>
+          <p>I restored saved replies across languages and kept text visible when voice playback failed. I also tested cancelled and delayed responses.</p>
           <details id="walkthrough">
             <summary>Watch the prototype walkthrough</summary>
             <video controls playsinline preload="none" aria-label="Recorded e-Sathi UP prototype walkthrough">
@@ -122,15 +129,20 @@
             </video>
             <a href="https://github.com/SMH-2518/esathi-up-copilot/blob/main/recordings/demo.mp4">Open recording on GitHub ↗</a>
           </details>
-          <a href="https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12">My implementation and tests ↗</a>
+          <a href="https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12">Voice recovery and tests ↗</a>
+          <a href="https://github.com/SMH-2518/esathi-up-copilot/commit/3201961037a953255d38c3c60d842914a554c730">Consistency across five languages ↗</a>
         </div>
       </article>
       <div class="contributions">
-        <a href="https://github.com/iiitl/StocksApp/pull/22"><img loading="lazy" src="showcase/stocks.svg" alt="StocksApp ticker search. Merged pull request 22."></a>
-        <a href="https://github.com/rkbinoymondal/Hack2Skill/pull/1"><img loading="lazy" src="showcase/traffic.svg" alt="Hack2Skill vehicle counting. Merged pull request 1."></a>
-        <a href="https://github.com/aeev07/Jaipur-Tourism-Site/pull/3"><img loading="lazy" src="showcase/jaipur.svg" alt="Jaipur City Tourism live weather. Merged pull request 3."></a>
-        <a href="https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1"><img loading="lazy" src="showcase/pantry.svg" alt="SmartPantry Chef specification and presentation. Merged pull request 1."></a>
+        {{CONTRIBUTIONS}}
       </div>
+      <details class="submissions">
+        <summary>Selected proposals closed without merge</summary>
+        <ul>
+          <li>Wanderlens · <a href="https://github.com/iiitl/Wanderlens/pull/45">Shimmer loading cards</a> and <a href="https://github.com/iiitl/Wanderlens/pull/44">password strength feedback</a></li>
+          <li>Bash-Repo-2026 · <a href="https://github.com/iiitl/Bash-Repo-2026/pull/48">Resource alerts and file sorting</a></li>
+        </ul>
+      </details>
       <div class="recent">
         <h3>Recent merges</h3>
         {{MERGES}}

@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 
 from artwork import AMBER, CYAN, MUTED, ROOT, SKY, VIOLET, WHITE, label, svg
 from dashboard import Calendar, heatmap, overview
-from projects import project_cards
+from projects import CONTRIBUTIONS, PROJECTS, portfolio_cards, project_cards
 from public_metrics import load_metrics
 from terminal import link_art, masthead
 
@@ -313,6 +313,15 @@ def merge_timeline(entries, *, mobile=False):
     return svg(width, height, "Recent merged pull requests", description, body)
 
 
+# Keep a rollback and its earlier changes intelligible in the public timeline.
+MERGE_DESCRIPTIONS = {
+    "visheshsharma8840-hue/SmartPantry-Chef/pull/1": "Requirements and slide deck",
+    "rkbinoymondal/Hack2Skill/pull/5": "Reverted ambulance changes",
+    "rkbinoymondal/Hack2Skill/pull/4": "Ambulance UI (later reverted)",
+    "rkbinoymondal/Hack2Skill/pull/3": "Route analytics (later reverted)",
+}
+
+
 def merged_work(pull_requests):
     rows = []
     summaries = []
@@ -326,8 +335,11 @@ def merged_work(pull_requests):
             raise ValueError("Unexpected pull request URL")
         merged_on = date.fromisoformat(item["pull_request"]["merged_at"][:10])
         project = f"{match[2]} #{match[3]}"
-        summaries.append((project, item["title"], merged_on))
-        title = escape(item["title"])
+        heading = MERGE_DESCRIPTIONS.get(
+            url.removeprefix("https://github.com/"), item["title"]
+        )
+        summaries.append((project, heading, merged_on))
+        title = escape(heading)
         rows.append(
             f'<li><a href="{url}"><span>{escape(project)}</span><time datetime="{merged_on.isoformat()}">{merged_on.strftime("%d %b %Y")}</time><strong>{title}</strong></a></li>'
         )
@@ -374,6 +386,8 @@ def main():
 
     values = {
         "DATE": TODAY.isoformat(),
+        "WEB": portfolio_cards(PROJECTS[2:]),
+        "CONTRIBUTIONS": portfolio_cards(CONTRIBUTIONS),
         "OVERVIEW": sections["overview"],
         "MERGES": sections["merged"],
         "PRACTICE": sections["challenge"],
