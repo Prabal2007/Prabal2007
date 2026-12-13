@@ -1,70 +1,62 @@
-<picture>
-  <source media="(max-width: 640px)" srcset="https://prabal2007.github.io/Prabal2007/github-mobile.svg?theme=midnight">
-  <img src="https://prabal2007.github.io/Prabal2007/github.svg?theme=midnight" width="100%" alt="Prabal Verma. Android developer, competitive programmer and open-source contributor. The calendar shows my public GitHub activity over the last 16 weeks.">
-</picture>
+<a href="https://prabal2007.github.io/Prabal2007/"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/terminal-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/terminal.svg?v=terminal" width="100%" alt="Hi, I’m Prabal Verma. I build Android apps in Kotlin, compete on Codeforces and contribute to open source."></picture></a>
 
-<p align="center"><a href="https://prabal2007.github.io/Prabal2007/">Portfolio</a> · <a href="#built-by-me">Built by me</a> · <a href="#contributed-by-me">Contributed by me</a> · <a href="#skills-in-practice">Skills</a> · <a href="#coding-profiles">Coding profiles</a> · <a href="https://www.linkedin.com/in/prabal-verma-b28a4a283/">LinkedIn</a></p>
+<p>
+<a href="https://prabal2007.github.io/Prabal2007/"><img src="https://prabal2007.github.io/Prabal2007/link-portfolio.svg?v=terminal" width="130" alt="Interactive portfolio"></a>
+<a href="https://www.linkedin.com/in/prabal-verma-b28a4a283/"><img src="https://prabal2007.github.io/Prabal2007/link-linkedin.svg?v=terminal" width="130" alt="LinkedIn"></a>
+<a href="https://leetcode.com/u/TLNfLt19Nh/"><img src="https://prabal2007.github.io/Prabal2007/link-leetcode.svg?v=terminal" width="130" alt="LeetCode · TLNfLt19Nh"></a>
+<a href="https://codeforces.com/profile/PRABAL4117"><img src="https://prabal2007.github.io/Prabal2007/link-codeforces.svg?v=terminal" width="130" alt="Codeforces · PRABAL4117"></a>
+</p>
 
-I build Android apps in Kotlin. With CF Rivals, I can compare two Codeforces histories and pick a problem to try after a contest.
+<a href="https://prabal2007.github.io/Prabal2007/#overview"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/overview-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/overview.svg?v=terminal" width="100%" alt="Tech stack, public GitHub stats, top languages by code size in original projects, and current focus. Explore the interactive portfolio."></picture></a>
 
 ## Built by me
 
-<a href="https://prabal2007.github.io/Prabal2007/#cf-rivals">
-  <picture>
-    <source media="(max-width: 640px)" srcset="https://prabal2007.github.io/Prabal2007/showcase/cf-rivals.svg?theme=midnight">
-    <img width="100%" src="https://prabal2007.github.io/Prabal2007/showcase/cf-rivals-wide.svg?theme=midnight" alt="CF Rivals, my Kotlin Android app. Try the interactive battle log.">
-  </picture>
-</a>
-
-[Android source](https://github.com/Prabal2007/CF-RIVALS) · [Battle log tests](https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/test/java/com/example/cfrivals/BattleLogCalculatorTest.kt) · [Latest Android build](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml)
+<p align="center">
+<a href="https://github.com/Prabal2007/CF-RIVALS"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-rivals-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-rivals.svg?v=terminal" width="49%" alt="CF Rivals · Find Codeforces problems a rival solved that you can try next."></picture></a>
+<a href="https://github.com/Prabal2007/FocusSpace_App"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-focus-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-focus.svg?v=terminal" width="49%" alt="FocusSpace · A one-minute Android focus timer with a pulsing countdown."></picture></a>
+</p>
 
 <p align="center">
-<a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt"><img width="410" src="https://prabal2007.github.io/Prabal2007/showcase/focusspace.svg?theme=midnight" alt="FocusSpace. Explore the Kotlin implementation of the one-minute focus timer."></a>
-<a href="https://github.com/Prabal2007/Solution-Tech-Project"><img width="410" src="https://prabal2007.github.io/Prabal2007/showcase/catalog.svg?theme=midnight" alt="Product catalog. Explore the React storefront and paginated Flask API."></a>
+<a href="https://github.com/Prabal2007/Solution-Tech-Project"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-store-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-store.svg?v=terminal" width="49%" alt="Product catalog · A React storefront with a paginated Flask API."></picture></a>
+<a href="https://github.com/Prabal2007/Prabal2007/tree/main/scripts"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-profile-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-profile.svg?v=terminal" width="49%" alt="Profile dashboard · Explore the Python behind my daily coding charts."></picture></a>
 </p>
+
+[Try the CF Rivals battle log](https://prabal2007.github.io/Prabal2007/#cf-rivals) · [View Android builds](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml) · [Explore my stack](https://prabal2007.github.io/Prabal2007/#skills)
 
 ## Contributed by me
 
-<a href="https://prabal2007.github.io/Prabal2007/#e-sathi">
-  <picture>
-    <source media="(max-width: 640px)" srcset="https://prabal2007.github.io/Prabal2007/showcase/e-sathi.svg?theme=midnight">
-    <img width="100%" src="https://prabal2007.github.io/Prabal2007/showcase/e-sathi-wide.svg?theme=midnight" alt="e-Sathi UP, a team-built prototype. I contributed multilingual voice and chat recovery. Watch the demo.">
-  </picture>
-</a>
+<a href="https://prabal2007.github.io/Prabal2007/#e-sathi"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/showcase/e-sathi.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/showcase/e-sathi-wide.svg?v=terminal" width="100%" alt="e-Sathi UP · Our team built a welfare document guide. I contributed multilingual chat and voice recovery. Watch the prototype demo."></picture></a>
 
-Our team built e-Sathi UP to help people prepare welfare documents. I worked on keeping the written reply available when voice playback fails. [My implementation and tests](https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12)
+[My voice recovery code and tests](https://github.com/SMH-2518/esathi-up-copilot/commit/db7b8d21a541f8105709fd34896276d95a3a7f12) · [Watch the demo](https://prabal2007.github.io/Prabal2007/#walkthrough)
 
 <p align="center">
-<a href="https://github.com/iiitl/StocksApp/pull/22"><img width="410" src="https://prabal2007.github.io/Prabal2007/showcase/stocks.svg?theme=midnight" alt="StocksApp ticker search. Open my merged pull request 22."></a>
-<a href="https://github.com/rkbinoymondal/Hack2Skill/pull/1"><img width="410" src="https://prabal2007.github.io/Prabal2007/showcase/traffic.svg?theme=midnight" alt="Hack2Skill vehicle counting. Open my merged pull request 1."></a>
+<a href="https://github.com/iiitl/StocksApp/pull/22"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-stocks-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-stocks.svg?v=terminal" width="49%" alt="StocksApp · My ticker search, merged in PR 22."></picture></a>
+<a href="https://github.com/rkbinoymondal/Hack2Skill/pull/1"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-traffic-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-traffic.svg?v=terminal" width="49%" alt="Hack2Skill · My vehicle counting contribution, merged in PR 1."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/aeev07/Jaipur-Tourism-Site/pull/3"><img width="410" src="https://prabal2007.github.io/Prabal2007/showcase/jaipur.svg?theme=midnight" alt="Jaipur City Tourism live weather. Open my merged pull request 3."></a>
-<a href="https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1"><img width="410" src="https://prabal2007.github.io/Prabal2007/showcase/pantry.svg?theme=midnight" alt="SmartPantry Chef specification and presentation. Open my merged pull request 1."></a>
+<a href="https://github.com/aeev07/Jaipur-Tourism-Site/pull/3"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-jaipur-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-jaipur.svg?v=terminal" width="49%" alt="Jaipur City Tourism · I added live weather in PR 3."></picture></a>
+<a href="https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-pantry-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-pantry.svg?v=terminal" width="49%" alt="SmartPantry Chef · I wrote requirements and prepared slides in PR 1."></picture></a>
 </p>
 
-<a href="https://prabal2007.github.io/Prabal2007/#open-source">
-  <picture>
-    <source media="(max-width: 640px)" srcset="https://prabal2007.github.io/Prabal2007/merged-mobile.svg?theme=midnight">
-    <img width="760" src="https://prabal2007.github.io/Prabal2007/merged.svg?theme=midnight" alt="Recent public merges. Open the live timeline for dates and links to each pull request.">
-  </picture>
-</a>
-
-## Skills in practice
-
-Select a tool to see the code or workflow where I used it.
-
-<a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/CfRivals/app/src/main/java/com/example/cfrivals/Models/BattleLogCalculator.kt"><img width="119" src="https://prabal2007.github.io/Prabal2007/skills/kotlin.svg?theme=midnight" alt="Kotlin · battle log logic" title="Kotlin · battle log logic"></a>
-<a href="https://github.com/Prabal2007/FocusSpace_App/blob/main/app/src/main/java/com/example/karamat/TimerActivity.kt"><img width="119" src="https://prabal2007.github.io/Prabal2007/skills/android.svg?theme=midnight" alt="Android · focus timer" title="Android · focus timer"></a>
-<a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/App.jsx"><img width="119" src="https://prabal2007.github.io/Prabal2007/skills/react.svg?theme=midnight" alt="React · product catalog" title="React · product catalog"></a>
-<a href="https://github.com/SMH-2518/esathi-up-copilot/blob/db7b8d21a541f8105709fd34896276d95a3a7f12/tests/test_copilot_guided_flow.py"><img width="119" src="https://prabal2007.github.io/Prabal2007/skills/python.svg?theme=midnight" alt="Python · multilingual voice and chat tests" title="Python · multilingual voice and chat tests"></a>
-<a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py"><img width="119" src="https://prabal2007.github.io/Prabal2007/skills/flask.svg?theme=midnight" alt="Flask · paginated products API" title="Flask · paginated products API"></a>
-<a href="https://github.com/Prabal2007/CF-RIVALS/blob/main/.github/workflows/android-ci.yml"><img width="119" src="https://prabal2007.github.io/Prabal2007/skills/githubactions.svg?theme=midnight" alt="GitHub Actions · Android build workflow" title="GitHub Actions · Android build workflow"></a>
+<a href="https://prabal2007.github.io/Prabal2007/#open-source"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/merged-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/merged.svg?v=terminal" width="100%" alt="Recent public merges, with dates and links to the original pull requests."></picture></a>
 
 ## Coding profiles
 
-<a href="https://leetcode.com/u/TLNfLt19Nh/"><img width="396" src="https://prabal2007.github.io/Prabal2007/leetcode.svg?theme=midnight" alt="LeetCode solved problems by difficulty and contest rating when available for TLNfLt19Nh"></a>
-<a href="https://codeforces.com/contests/with/PRABAL4117"><img width="396" src="https://prabal2007.github.io/Prabal2007/codeforces.svg?theme=midnight" alt="Codeforces rating, peak rating and contest history for PRABAL4117"></a>
+<p align="center">
+<a href="https://leetcode.com/u/TLNfLt19Nh/"><img src="https://prabal2007.github.io/Prabal2007/leetcode.svg?v=terminal" width="396" alt="LeetCode · Problems solved by difficulty and annual activity for TLNfLt19Nh."></a>
+<a href="https://codeforces.com/contests/with/PRABAL4117"><img src="https://prabal2007.github.io/Prabal2007/codeforces.svg?v=terminal" width="396" alt="Codeforces · Contest participation, peak rating and recent rating history for PRABAL4117."></a>
+</p>
 
-[![Latest accepted LeetCode problem and daily challenge](https://prabal2007.github.io/Prabal2007/practice.svg?theme=midnight)](https://prabal2007.github.io/Prabal2007/#practice)
+<a href="https://prabal2007.github.io/Prabal2007/#practice"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/practice-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/practice.svg?v=terminal" width="100%" alt="My latest accepted problem and the LeetCode daily challenge."></picture></a>
+
+<a href="https://prabal2007.github.io/Prabal2007/#activity"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/github-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/github.svg?v=terminal" width="100%" alt="My GitHub contribution map over the last sixteen calendar weeks."></picture></a>
+
+<details>
+<summary>How the dashboard is calculated</summary>
+
+GitHub Actions refreshes these charts daily. Contributions cover the past 365 days. Merged pull requests and upstream repositories count public work I submitted to other owners. Language shares use code bytes from my original public projects, excluding forks and this profile repository.
+
+[View the workflow](https://github.com/Prabal2007/Prabal2007/actions/workflows/profile.yml) · [Browse the code](https://github.com/Prabal2007/Prabal2007/tree/main/scripts)
+
+</details>
