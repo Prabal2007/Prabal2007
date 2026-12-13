@@ -1,4 +1,4 @@
-<a href="https://prabal2007.github.io/Prabal2007/"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/terminal-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/terminal.svg?v=terminal" width="100%" alt="Hi, I’m Prabal Verma. I build Android apps in Kotlin, compete on Codeforces and contribute to open source."></picture></a>
+<a href="https://prabal2007.github.io/Prabal2007/"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/terminal-mobile.svg?v=identity"><img src="https://prabal2007.github.io/Prabal2007/terminal.svg?v=identity" width="100%" alt="Prabal Verma · @Prabal2007. I build Android apps in Kotlin, compete on Codeforces and contribute to open source."></picture></a>
 
 <p>
 <a href="https://prabal2007.github.io/Prabal2007/"><img src="https://prabal2007.github.io/Prabal2007/link-portfolio.svg?v=terminal" width="130" alt="Interactive portfolio"></a>
@@ -7,18 +7,13 @@
 <a href="https://codeforces.com/profile/PRABAL4117"><img src="https://prabal2007.github.io/Prabal2007/link-codeforces.svg?v=terminal" width="130" alt="Codeforces · PRABAL4117"></a>
 </p>
 
-<a href="https://prabal2007.github.io/Prabal2007/#overview"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/overview-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/overview.svg?v=terminal" width="100%" alt="Tech stack, public GitHub stats, top languages by code size in original projects, and current focus. Explore the interactive portfolio."></picture></a>
+<a href="https://prabal2007.github.io/Prabal2007/#overview"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/overview-mobile.svg?v=identity"><img src="https://prabal2007.github.io/Prabal2007/overview.svg?v=identity" width="100%" alt="Tech stack, public GitHub stats, top languages by code size in non-fork repositories, and current focus. Explore the interactive portfolio."></picture></a>
 
 ## Built by me
 
 <p align="center">
 <a href="https://github.com/Prabal2007/CF-RIVALS"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-rivals-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-rivals.svg?v=terminal" width="49%" alt="CF Rivals · Find Codeforces problems a rival solved that you can try next."></picture></a>
 <a href="https://github.com/Prabal2007/FocusSpace_App"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-focus-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-focus.svg?v=terminal" width="49%" alt="FocusSpace · A one-minute Android focus timer with a pulsing countdown."></picture></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/Prabal2007/Solution-Tech-Project"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-store-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-store.svg?v=terminal" width="49%" alt="Product catalog · A React storefront with a paginated Flask API."></picture></a>
-<a href="https://github.com/Prabal2007/Prabal2007/tree/main/scripts"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-profile-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/repo-profile.svg?v=terminal" width="49%" alt="Profile dashboard · Explore the Python behind my daily coding charts."></picture></a>
 </p>
 
 [Try the CF Rivals battle log](https://prabal2007.github.io/Prabal2007/#cf-rivals) · [View Android builds](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml) · [Explore my stack](https://prabal2007.github.io/Prabal2007/#skills)
@@ -53,10 +48,10 @@
 <a href="https://prabal2007.github.io/Prabal2007/#activity"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/github-mobile.svg?v=terminal"><img src="https://prabal2007.github.io/Prabal2007/github.svg?v=terminal" width="100%" alt="My GitHub contribution map over the last sixteen calendar weeks."></picture></a>
 
 <details>
-<summary>How the dashboard is calculated</summary>
+<summary>How the stats are calculated</summary>
 
-GitHub Actions refreshes these charts daily. Contributions cover the past 365 days. Merged pull requests and upstream repositories count public work I submitted to other owners. Language shares use code bytes from my original public projects, excluding forks and this profile repository.
+GitHub Actions refreshes these charts daily. Contributions cover the past 365 days. Merged pull requests and upstream repositories count public work I submitted to other owners. Language shares use code bytes from public repositories on my account, excluding forks and this profile repository.
 
-[View the workflow](https://github.com/Prabal2007/Prabal2007/actions/workflows/profile.yml) · [Browse the code](https://github.com/Prabal2007/Prabal2007/tree/main/scripts)
+[View the workflow](https://github.com/Prabal2007/Prabal2007/actions/workflows/profile.yml)
 
 </details>
