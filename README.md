@@ -21,7 +21,9 @@
 <a href="https://github.com/Prabal2007/sis-dashboard/blob/main/src/app/study-lounge/page.jsx"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-study-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-study.svg?v=work2" width="49%" alt="sis-dashboard · I paired a Pomodoro timer with flashcards for study sessions."></picture></a>
 </p>
 
-[Try CF Rivals](https://prabal2007.github.io/Prabal2007/#cf-rivals) · [Android builds](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml) · [Weekly progress pilot](https://github.com/Prabal2007/CF-RIVALS/commit/8e00d036733e3035f6ebb6d0858f855a3d71c23a) · [Skills](https://prabal2007.github.io/Prabal2007/#skills)
+[Try CF Rivals](https://prabal2007.github.io/Prabal2007/#cf-rivals) · [Android builds](https://github.com/Prabal2007/CF-RIVALS/actions/workflows/android-ci.yml) · [Skills](https://prabal2007.github.io/Prabal2007/#skills)
+
+**CF Rivals Android pilot** · Review [weekly progress](https://github.com/Prabal2007/CF-RIVALS/commit/8e00d036733e3035f6ebb6d0858f855a3d71c23a), track [contest ratings](https://github.com/Prabal2007/CF-RIVALS/commit/1bf0d246d30b9748c1f076a35594ea13f2444b2b), compare [practice by topic](https://github.com/Prabal2007/CF-RIVALS/commit/a1708bf6a72de25353972487e28bd2f94c8e0b6b) and [save problems to retry](https://github.com/Prabal2007/CF-RIVALS/commit/354ddce2eba0bb7238836455c0c4122d9e736146).
 
 ## Contributed by me
 
