@@ -55,6 +55,23 @@ PROJECTS = [
         (("Source", "Prabal2007/FocusSpace_App"),),
     ),
     Work(
+        "patchroute",
+        "PatchRoute",
+        (
+            "Find the likely source of a generated",
+            "GitHub file from clues in its header.",
+        ),
+        ("Generated files", "and their sources"),
+        "React + Flask",
+        CYAN,
+        "Developer tools",
+        (
+            ("Repository", "Prabal2007/PatchRoute"),
+            ("Source lookup", "Prabal2007/PatchRoute/blob/main/analyzer.py"),
+            ("Tests", "Prabal2007/PatchRoute/blob/main/tests/test_routes.py"),
+        ),
+    ),
+    Work(
         "solution",
         "Solution-Tech-Project",
         (
@@ -234,6 +251,7 @@ CONTRIBUTIONS = [
 
 # Individual line illustrations use the same 24-unit canvas in both layouts.
 ICONS = {
+    "patchroute": '<circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 8v5a6 6 0 0 0 6 6h3M12 5h7v7m0-7-9 9"/>',
     "rivals": '<path d="M4 20v-6h4v6zm6 0V4h4v16zm6 0V9h4v11z"/>',
     "focus": '<circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 4V2m6 6 2-2m-8 4v4l3 2"/>',
     "solution": '<path d="M3 4h18v16H3zM3 9h18M9 9v11m6-11v11M3 14h18"/>',
@@ -255,7 +273,7 @@ def icon(item):
 
 
 def project_card(item, mobile):
-    wide = item.key == "pantry"
+    wide = item.key in {"pantry", "patchroute"}
     width, height = (230, 174) if mobile else (514, 155)
     if wide:
         width, height = (420, 130) if mobile else (1050, 114)
@@ -328,7 +346,8 @@ def portfolio_cards(items):
             f'<a href="https://github.com/{escape(path)}">{escape(text)} ↗</a>'
             for text, path in item.links
         )
-        cards.append(f"""<article class="work-card" data-kind="{kind}" style="--accent:{item.accent}">
+        span = ";grid-column:1 / -1" if item.key == "patchroute" else ""
+        cards.append(f"""<article class="work-card" data-kind="{kind}" style="--accent:{item.accent}{span}">
           <div class="credit"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">{icon(item)}</svg>{credit}</div>
           <h3>{escape(item.name)}</h3>
           <p>{escape(" ".join(item.lines))}</p>
