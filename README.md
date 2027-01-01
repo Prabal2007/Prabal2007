@@ -17,11 +17,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/Prabal2007/PatchRoute"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-patchroute-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-patchroute.svg?v=work2" width="100%" alt="PatchRoute · Find the likely source of a generated GitHub file from clues in its header."></picture></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/components/grid.jsx"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-solution-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-solution.svg?v=work2" width="49%" alt="Solution-Tech-Project · I built a sortable React grid and a Flask API that serves one page at a time."></picture></a>
+<a href="https://github.com/Prabal2007/PatchRoute"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-patchroute-mobile.svg?v=practice1"><img src="https://prabal2007.github.io/Prabal2007/repo-patchroute.svg?v=practice1" width="49%" alt="PatchRoute · Find the likely source of a generated GitHub file from clues in its header."></picture></a>
 <a href="https://github.com/Prabal2007/sis-dashboard/blob/main/src/app/study-lounge/page.jsx"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-study-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-study.svg?v=work2" width="49%" alt="sis-dashboard · I paired a Pomodoro timer with flashcards for study sessions."></picture></a>
 </p>
 
@@ -51,11 +47,6 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/parasmgautam18/optimization-wars/commit/6dd51503762e42751489ef2e78270df5a7c259aa"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-grid-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-grid.svg?v=work2" width="49%" alt="optimization-wars · I used a set to track cells visited during breadth-first search."></picture></a>
-<a href="https://github.com/Kaustubh-1-7/web3-activity-1/pull/44"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-voting-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-voting.svg?v=work2" width="49%" alt="web3-activity-1 · I wrote a voting contract that registers candidates and counts ballots."></picture></a>
-</p>
-
-<p align="center">
 <a href="https://github.com/visheshsharma8840-hue/SmartPantry-Chef/pull/1"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-pantry-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/repo-pantry.svg?v=work2" width="100%" alt="SmartPantry-Chef · I documented the software requirements and prepared the presentation deck."></picture></a>
 </p>
 
@@ -69,6 +60,14 @@
 </details>
 
 <a href="https://prabal2007.github.io/Prabal2007/#open-source"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/merged-mobile.svg?v=work2"><img src="https://prabal2007.github.io/Prabal2007/merged.svg?v=work2" width="100%" alt="Recent public merges, with dates and links to the original pull requests."></picture></a>
+
+## Practice work
+
+<a href="https://github.com/Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/components/grid.jsx"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-solution-mobile.svg?v=practice1"><img src="https://prabal2007.github.io/Prabal2007/repo-solution.svg?v=practice1" width="100%" alt="Solution-Tech-Project · React + Flask · Sort a React grid by price and load one page at a time from a Flask API."></picture></a>
+
+<a href="https://github.com/parasmgautam18/optimization-wars/commit/6dd51503762e42751489ef2e78270df5a7c259aa"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-grid-mobile.svg?v=practice1"><img src="https://prabal2007.github.io/Prabal2007/repo-grid.svg?v=practice1" width="100%" alt="optimization-wars · Python · Track visited cells with a set during a breadth-first search of a grid."></picture></a>
+
+<a href="https://github.com/Kaustubh-1-7/web3-activity-1/pull/44"><picture><source media="(max-width: 700px)" srcset="https://prabal2007.github.io/Prabal2007/repo-voting-mobile.svg?v=practice1"><img src="https://prabal2007.github.io/Prabal2007/repo-voting.svg?v=practice1" width="100%" alt="web3-activity-1 · Solidity · Register candidates and count votes in a Solidity smart contract."></picture></a>
 
 ## Coding profiles
 
