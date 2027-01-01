@@ -72,25 +72,6 @@ PROJECTS = [
         ),
     ),
     Work(
-        "solution",
-        "Solution-Tech-Project",
-        (
-            "I built a sortable React grid and a Flask",
-            "API that serves one page at a time.",
-        ),
-        ("Sortable grid", "and Flask API"),
-        "React + Flask",
-        CYAN,
-        "Web",
-        (
-            (
-                "React grid",
-                "Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/components/grid.jsx",
-            ),
-            ("Flask API", "Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py"),
-        ),
-    ),
-    Work(
         "study",
         "sis-dashboard",
         ("I paired a Pomodoro timer with", "flashcards for study sessions."),
@@ -205,31 +186,6 @@ CONTRIBUTIONS = [
         ),
     ),
     Work(
-        "grid",
-        "optimization-wars",
-        ("I used a set to track cells visited", "during breadth-first search."),
-        ("Grid search", "with a visited set"),
-        "Python",
-        AMBER,
-        "Commit",
-        (
-            (
-                "Breadth-first search",
-                "parasmgautam18/optimization-wars/commit/6dd51503762e42751489ef2e78270df5a7c259aa",
-            ),
-        ),
-    ),
-    Work(
-        "voting",
-        "web3-activity-1",
-        ("I wrote a voting contract that registers", "candidates and counts ballots."),
-        ("Voting contract", "and vote totals"),
-        "Solidity",
-        CYAN,
-        "PR #44",
-        (("Voting contract · #44", "Kaustubh-1-7/web3-activity-1/pull/44"),),
-    ),
-    Work(
         "pantry",
         "SmartPantry-Chef",
         (
@@ -273,7 +229,7 @@ def icon(item):
 
 
 def project_card(item, mobile):
-    wide = item.key in {"pantry", "patchroute"}
+    wide = item.key == "pantry"
     width, height = (230, 174) if mobile else (514, 155)
     if wide:
         width, height = (420, 130) if mobile else (1050, 114)
@@ -327,10 +283,118 @@ def project_card(item, mobile):
     return svg(width, height, item.name, " ".join(item.lines), body)
 
 
+@dataclass(frozen=True)
+class Exercise:
+    key: str
+    name: str
+    stack: str
+    lines: tuple[str, str]
+    accent: str
+    links: tuple[tuple[str, str], ...]
+
+
+EXERCISES = [
+    Exercise(
+        "solution",
+        "Solution-Tech-Project",
+        "React + Flask",
+        ("Sort a React grid by price and load", "one page at a time from a Flask API."),
+        CYAN,
+        (
+            (
+                "React grid",
+                "Prabal2007/Solution-Tech-Project/blob/main/Frontend/src/components/grid.jsx",
+            ),
+            ("Flask API", "Prabal2007/Solution-Tech-Project/blob/main/Backend/app.py"),
+        ),
+    ),
+    Exercise(
+        "grid",
+        "optimization-wars",
+        "Python",
+        ("Track visited cells with a set during", "a breadth-first search of a grid."),
+        AMBER,
+        (
+            (
+                "View change",
+                "parasmgautam18/optimization-wars/commit/6dd51503762e42751489ef2e78270df5a7c259aa",
+            ),
+        ),
+    ),
+    Exercise(
+        "voting",
+        "web3-activity-1",
+        "Solidity",
+        ("Register candidates and count votes", "in a Solidity smart contract."),
+        VIOLET,
+        (("View PR #44", "Kaustubh-1-7/web3-activity-1/pull/44"),),
+    ),
+]
+
+
+def practice_card(item, mobile):
+    width, height = (420, 115) if mobile else (1050, 94)
+    accent = item.accent
+    body = tile(width, height, "#111923", "#303d50", 12)
+    size, x, y = (44, 15, 13) if mobile else (58, 18, 18)
+    body += f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="11" fill="{accent}" fill-opacity=".10" stroke="{accent}" stroke-opacity=".28"/>'
+    scale = 1.12 if mobile else 1.45
+    offset = (size - 24 * scale) / 2
+    body += group(
+        x + offset, y + offset, f'<g transform="scale({scale})">{icon(item)}</g>'
+    )
+    body += label(
+        72 if mobile else 96,
+        31 if mobile else 38,
+        item.name,
+        19 if mobile else 23,
+        WHITE,
+        650,
+    )
+    if mobile:
+        body += label(72, 52, item.stack, 14, accent, 550, mono=True)
+        for i, line in enumerate(item.lines):
+            body += label(17, 79 + i * 21, line, 16, "#c9d5e3")
+    else:
+        body += label(96, 68, " ".join(item.lines), 18, "#c9d5e3")
+        w = len(item.stack) * 10 + 26
+        body += f'<rect x="{width - w - 67}" y="30" width="{w}" height="34" rx="8" fill="{accent}" fill-opacity=".08" stroke="{accent}" stroke-opacity=".3"/>'
+        body += label(
+            width - 67 - w / 2,
+            53,
+            item.stack,
+            16,
+            accent,
+            600,
+            mono=True,
+            anchor="middle",
+        )
+    body += f'<path d="M{width - 38} {36 if mobile else 54}l14-14m-13 0h13v13" fill="none" stroke="{accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    return svg(width, height, item.name, " ".join(item.lines), body)
+
+
+def practice_entries():
+    rows = []
+    for item in EXERCISES:
+        links = "".join(
+            f'<a href="https://github.com/{escape(url)}">{escape(title)} ↗</a>'
+            for title, url in item.links
+        )
+        rows.append(f"""<article class="exercise" style="--accent:{item.accent}">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">{icon(item)}</svg>
+          <div><h3>{escape(item.name)}</h3><span>{escape(item.stack)}</span>
+          <p>{escape(" ".join(item.lines))}</p></div>
+          <div class="exercise-links">{links}</div>
+        </article>""")
+    return "\n".join(rows)
+
+
 def project_cards():
     return {
-        f"repo-{item.key}{suffix}.svg": project_card(item, bool(suffix))
-        for item in PROJECTS + CONTRIBUTIONS
+        f"repo-{item.key}{suffix}.svg": (
+            practice_card if isinstance(item, Exercise) else project_card
+        )(item, bool(suffix))
+        for item in PROJECTS + CONTRIBUTIONS + EXERCISES
         for suffix in ("", "-mobile")
     }
 
@@ -346,8 +410,7 @@ def portfolio_cards(items):
             f'<a href="https://github.com/{escape(path)}">{escape(text)} ↗</a>'
             for text, path in item.links
         )
-        span = ";grid-column:1 / -1" if item.key == "patchroute" else ""
-        cards.append(f"""<article class="work-card" data-kind="{kind}" style="--accent:{item.accent}{span}">
+        cards.append(f"""<article class="work-card" data-kind="{kind}" style="--accent:{item.accent}">
           <div class="credit"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">{icon(item)}</svg>{credit}</div>
           <h3>{escape(item.name)}</h3>
           <p>{escape(" ".join(item.lines))}</p>

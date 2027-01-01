@@ -15,7 +15,13 @@ from urllib.request import Request, urlopen
 
 from artwork import AMBER, CYAN, MUTED, ROOT, SKY, VIOLET, WHITE, label, svg
 from dashboard import Calendar, heatmap, overview
-from projects import CONTRIBUTIONS, PROJECTS, portfolio_cards, project_cards
+from projects import (
+    CONTRIBUTIONS,
+    PROJECTS,
+    portfolio_cards,
+    practice_entries,
+    project_cards,
+)
 from public_metrics import load_metrics
 from terminal import link_art, masthead
 
@@ -387,6 +393,7 @@ def main():
     values = {
         "DATE": TODAY.isoformat(),
         "WEB": portfolio_cards(PROJECTS[2:]),
+        "EXERCISES": practice_entries(),
         "CONTRIBUTIONS": portfolio_cards(CONTRIBUTIONS),
         "OVERVIEW": sections["overview"],
         "MERGES": sections["merged"],
